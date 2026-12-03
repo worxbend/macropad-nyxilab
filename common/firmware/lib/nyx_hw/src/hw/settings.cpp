@@ -11,6 +11,8 @@ namespace hw {
 namespace {
 constexpr uint32_t kMagic = 0x4E59584Cu;  // "NYXL"
 constexpr uint16_t kVersion = 8;
+constexpr size_t kFlashBytes = 256;  // the EEPROM emulation's size: Settings must fit in it
+static_assert(sizeof(Settings) <= kFlashBytes, "Settings outgrew its flash area: raise kFlashBytes");
 Settings g_settings;
 bool g_dirty = false;
 uint32_t g_dirty_since = 0;
@@ -41,7 +43,7 @@ void defaults() {
 Settings& settings() { return g_settings; }
 
 void settings_load() {
-  EEPROM.begin(256);
+  EEPROM.begin(kFlashBytes);
   EEPROM.get(0, g_settings);
   g_dirty = false;
   bool changed = false;
