@@ -94,10 +94,13 @@ def clearance_report(L: Layout) -> dict[str, float]:
     s = p.sw
     lowest = L.world(key.u, key.v - s.body / 2, -(s.body_below + s.pins_below + s.wiring_below))
     out["front switch wiring above base"] = lowest.Z - c.base_t
-    out["frame wall behind boss"] = c.boss_inset - fas.boss_d / 2 - tol.fit - 0.05
+    out["tub wall behind boss"] = c.boss_inset - fas.boss_d / 2 - tol.fit - 0.05
+    out["halo wall behind boss"] = out["tub wall behind boss"] - c.halo_recess
     out["front height"] = L.H_f
     out["back height"] = L.H_b
-    out["boss insert engagement (M3x8)"] = fas.case_screw_len - c.base_t - tol.boss_gap
+    # the screw heads sit at the floor of the foot grooves, foot_groove above the bottom
+    out["boss insert engagement (M3x8)"] = c.foot_groove + fas.case_screw_len - c.base_t - tol.boss_gap
+    out["screw tip below insert hole end"] = fas.insert_depth - out["boss insert engagement (M3x8)"]
     return out
 
 

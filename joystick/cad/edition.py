@@ -95,7 +95,7 @@ class JoystickEdition(Edition):
     component_colors = {"knob": "#1C1C1E"}
     component_overrides = {("joystick", "pcb"): "#151515"}
     base_mounted_components = ("joystick",)
-    base_subtitle = "Pico 2 cradle, LED & joystick posts, M3 countersinks, feet"
+    base_subtitle = "Pico 2 cradle, LED & joystick posts, USB-C port, M3 countersinks, foot grooves"
     bom_hardware = [["M3x6 self-tapping", "4", "joystick posts"]]
     fit_lines_after_bar = ["fit_plate_joy   joystick opening and bevel"]
     fit_lines_after_usb = ["fit_joystick    base patch with the 4 posts: check the KY-023 hole grid"]

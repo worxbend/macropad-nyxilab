@@ -44,7 +44,7 @@ Four projects plus the shared code, and the host bridge:
 make setup              # .venv (build123d, manifold3d, trimesh, moderngl, markdown) + PlatformIO
 make cad                # both editions: checks + exports + renders + drawings  (= python <ed>/cad/build.py all)
 make cad-joystick CMD=check   # one edition, one step (check | export | render | drawings | all); cad-rotary likewise
-make cad-check          # 192 (joystick) / 215 (rotary) interference pairs + clearances + printability; non-zero exit on failure
+make cad-check          # 241 (joystick) / 266 (rotary) interference pairs + clearances + printability; non-zero exit on failure
 make firmware           # both editions for the Pico 2 -> <ed>/firmware/dist/nyxilab-macropad-<ed>-pico2.uf2
 make firmware-all       # + the RP2040 builds; firmware-joystick, firmware-rotary(-pico), flash-joystick, flash-rotary
 make test               # native tests: common (80), joystick (11), rotary (10), mocked hardware (32 + 35 groups), host daemon (41, cargo)
@@ -71,16 +71,22 @@ is kept). Renders need EGL (GPU or Mesa).
 ### CAD
 `common/cad/macropad_cad`: `params.py` (shared dimensions; `MEASURE` = from photos, verify) -> `layout.py`
 (`Layout(edition)`: derived positions; plate frame `u,v,w` on the tilted top surface, world X right / Y back / Z up)
--> `components.py` (reference models + keep-outs) -> `parts.py` (`top_plate`, `frame`, `base`, `bar_spine`, `ballast` in world
+-> `components.py` (reference models + keep-outs) -> `parts.py` (`top_plate`, `frame`, `base`, `bar_spine`, `ballast`, `foot_*` in world
 coordinates; `print_pose` orients them). `ballast.py` is the drop-in weight and the cable lanes. `edition.py` defines the `Edition` hooks: `plate_cuts`, `base_features`,
 `parts`, `components`, `keepouts`, `sweep`, `fit_tests`, `clearances`, drawing notes. `checks.py` must stay green
 for both editions after any change; `<ed>/cad/exports/checks.json` and `manifest.json` feed the viewer.
-Key design facts: screw bosses belong to the top plate and are world-vertical (all 8 case screws M3x8); the frame
-is the compression member; the joystick stands on posts from the base (plate bosses would hit the dome sweep); the
-KY-040 is panel-mounted (M7 nut on a 2 mm clamp section, square key pocket from below); the knob's bore ends at the
-shaft tip so presses reach the switch; the LED sticks sit on 3 mm posts either side of the Pico; the Pico clone has
-no USB-end holes, so the frame's thin USB wall captures the receptacle. Keep the joystick edition's geometry
-unchanged unless asked (its STLs are the regression reference).
+Key design facts: the case is a tub (`base`: floor + walls, USB-C port), a thin halo ring (`frame`: 2.4 mm,
+translucent, set 0.5 mm back as a shadow line) and the deck (`top_plate`, printed face down: glossy show face); two
+TPU foot strips (`foot_front`/`foot_back`) sit in grooves over the screw heads. Every visible edge is a 45 degree
+chamfer (round-overs do not print on the bed side). Screw bosses belong to the deck and are world-vertical (all 8
+case screws M3x8, heads at the groove floor); the halo is the compression member between deck and tub rim; the
+deck's lip reaches through the halo into the tub. The interior envelope (wall line, bosses, floor, plate underside)
+is what the components and the PCB version fit into: change the exterior freely, the interior only with
+`make cad-check` and `make pcb`. The joystick stands on posts from the base (plate bosses would hit the dome sweep);
+the KY-040 is panel-mounted (M7 nut on a 2 mm clamp section, square key pocket from below); the knob's bore ends at
+the shaft tip so presses reach the switch; the LED sticks sit on 3 mm posts either side of the Pico; the Pico clone
+has no USB-end holes, so the tub's thin USB wall captures the receptacle. The corner radius (7) is the most the
+corner bosses allow. The committed STLs are the regression reference: change them only on purpose.
 
 ### Firmware
 - Actions are 32-bit (`type:8 | arg:24`, `keycodes.h`). A layer is `{name, colour, CentreDef, keys}`; `CentreDef` is

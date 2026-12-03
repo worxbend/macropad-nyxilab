@@ -111,7 +111,7 @@ class RotaryEdition(Edition):
     name = "rotary"
     title = "ROTARY EDITION"
     centre_label = "Encoder"
-    part_colors = {"knob": "#5B3E8E"}  # same accent as the frame
+    part_colors = {"knob": "#C8CBD0"}  # silver, like the tub: a crown on the black deck
     component_colors = {"enc_base": "#2A9D8F", "shaft": "#C8CCD0"}
     component_overrides = {("encoder", "pcb"): "#151515"}
     print_notes = {"knob": "Print as exported (top face down). 0.12-0.16 mm layers, 4 walls, 30% infill. "

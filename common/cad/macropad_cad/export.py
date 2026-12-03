@@ -27,9 +27,13 @@ from .style import component_color, part_color
 PLA_DENSITY = 1.24  # g/cm3
 
 PRINT_NOTES = {
-    "top_plate": "Print top face DOWN (as exported). 0.2 mm layers, 4 walls, 20% gyroid. Heat-set 8x M3 inserts into the boss ends.",
-    "frame": "Print as exported (flat bottom down). 0.2 mm layers, 3 walls, 15% infill. This is the accent colour.",
-    "base": "Print as exported. 0.2 mm layers, 3 walls, 20% infill.",
+    "top_plate": "The deck. Print top face DOWN (as exported) on a smooth sheet: that face becomes the glossy show "
+                 "face. Black PETG or PLA. 0.2 mm layers, 4 walls, 20% gyroid. Heat-set 8x M3 inserts into the boss ends.",
+    "frame": "The halo. Print as exported (lying flat). Translucent or frosted white PETG: the LED sticks light it. "
+             "0.2 mm layers, 100% infill (it is only 2.4 mm tall).",
+    "base": "The tub. Print as exported (floor down). Silver or grey. 0.2 mm layers, 3 walls, 20% infill.",
+    "foot_front": "TPU 95A, as exported, 100% infill. Press into the front groove over the screw heads.",
+    "foot_back": "TPU 95A, as exported, 100% infill. Press into the back groove over the screw heads.",
     "bar_spine": "Print as exported (flat side down). 100% infill or 5 walls - it is a small spring clamp.",
     "ballast": "Print flat bottom down, 100% infill. Trenches face up; no supports. "
                "Drop into the base after the LEDs, centre module and Pico are mounted.",

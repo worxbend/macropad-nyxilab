@@ -105,7 +105,7 @@ class Edition:
     def plate_underside_notes(self, L: "Layout") -> list[str]:
         return []
 
-    base_subtitle = "Pico 2 cradle, LED posts, M3 countersinks, feet"
+    base_subtitle = "Pico 2 cradle, LED posts, USB-C port, M3 countersinks, foot grooves"
 
     def base_notes(self, L: "Layout") -> list[str]:
         return []

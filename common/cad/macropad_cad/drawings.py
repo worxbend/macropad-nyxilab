@@ -278,9 +278,10 @@ def section_styles(L: Layout, comp: dict) -> list:
 
 
 def bom_rows(L: Layout) -> list[list[str]]:
-    rows = [["top_plate (colour A)", "1", "PLA/PETG, top face down"],
-            ["frame (colour B)", "1", "PLA/PETG, accent colour"],
-            ["base (colour A)", "1", "PLA/PETG"],
+    rows = [["top_plate (deck)", "1", "black PETG/PLA, top face down"],
+            ["frame (halo)", "1", "translucent PETG, lying flat"],
+            ["base (tub)", "1", "silver PETG/PLA, floor down"],
+            ["foot_front, foot_back", "2", "TPU 95A, in the base grooves"],
             ["bar_spine", "1", "PLA/PETG, 100 %"],
             ["ballast", "1", "PLA/PETG, 100 %, drop into the base"],
             *L.ed.bom_printed,
@@ -291,7 +292,6 @@ def bom_rows(L: Layout) -> list[list[str]]:
              ["M2x8 self-tapping", "2", "bar display + spine"],
              ["M2x5 self-tapping", "6", "Pico 2 standoffs, LED sticks"],
              ["WS2812B stick 8x 5050 (CJMCU)", "2", "base posts, LEDs up"],
-             ["Rubber feet 10x3", "4", "base recesses"],
              ["MX switch + 1u keycap", "12", "plate mount"],
              ["1N4148 diode", "12", "COL2ROW"]]
     return [["#", "Part", "Qty", "Spec / use"]] + [[str(i + 1), *r] for i, r in enumerate(rows)]
@@ -299,7 +299,7 @@ def bom_rows(L: Layout) -> list[list[str]]:
 
 def sheet_overview(L: Layout, render_png: Path | None) -> Sheet:
     c = L.p.case
-    s = Sheet("GENERAL ARRANGEMENT", f"{L.W:.1f} x {L.D:.1f} mm, {c.tilt_deg:.0f} deg wedge, 3-layer stack", 1,
+    s = Sheet("GENERAL ARRANGEMENT", f"{L.W:.1f} x {L.D:.1f} mm, {c.tilt_deg:.0f} deg wedge: tub, halo, deck", 1,
               scale_note="1:1.5 / A-A 1:1", edition=L.ed.title)
     asm = parts.top_plate(L) + parts.frame(L) + parts.base(L)
     plate = parts.top_plate(L)
@@ -349,8 +349,8 @@ def sheet_overview(L: Layout, render_png: Path | None) -> Sheet:
         ((L.v_w * L.cos, L.z_top(L.v_w * L.cos) + 4), "1.9in display"),
         ((L.pico_edge_y - 30, L.pico_z + 5.5), "Pico 2 on standoffs"),
         ((L.D - 10, L.usb_center.Z + 5), "USB-C"),
-        ((5, L.H_f + 4), "top plate"),
-        ((L.D - 8, L.H_b - 12), "frame"),
+        ((5, L.H_f + 4), "deck"),
+        ((L.D - 8, L.H_b - 12), "tub"),
     ]
     for (yy, zz), txt in call:
         s.text(o[0] + yy * k, o[1] + zz * k, txt, 5.8, color=DIM, ha="center")
@@ -406,7 +406,7 @@ def sheet_top_plate(L: Layout) -> Sheet:
         "Bosses: world-vertical, M3 heat-set insert D4.0 x 6.2 at the lower end",
         "Display pockets: glass + PCB steps, M2 pilot D1.7 blind (0.7 skin left)",
         "Header relief grooves over the display pin rows (front-side joints)",
-        f"Locating lip {c.plate_lip_t:.1f} x {c.plate_lip_h:.1f} drops inside the frame",
+        f"Locating lip {c.plate_lip_t:.1f} x {c.plate_lip_h:.1f} reaches through the halo into the tub",
     ]
     under += L.ed.plate_underside_notes(L)
     s.note(240, 92, under, 5.8)
@@ -415,7 +415,7 @@ def sheet_top_plate(L: Layout) -> Sheet:
 
 def sheet_frame(L: Layout) -> Sheet:
     c, pc = L.p.case, L.p.pico
-    s = Sheet("FRAME (CENTRE LAYER)", "Wedge wall ring, accent colour. USB-C port in the back wall.", 3,
+    s = Sheet("HALO (CENTRE LAYER) + TUB BACK WALL", "Thin translucent ring under the deck; USB-C port in the tub.", 3,
               edition=L.ed.title)
     fr = parts.frame(L)
     top, front, side = (_norm(v) for v in _world_views(fr, L, 1.0, (0, 0), (0, 0), (0, 0)))
@@ -429,40 +429,38 @@ def sheet_frame(L: Layout) -> Sheet:
     s.dim(top, (0, 0), (0, L.D), -10)
     wl = top.to_sheet(c.wall + 2, L.D / 2)
     s.text(wl[0], wl[1], f"<- wall {c.wall:.1f}", 6, color=DIM)
-    hb = L.H_b - c.plate_t / L.cos - c.base_t
-    hf = L.H_f - c.plate_t / L.cos - c.base_t
-    s.dim(side, (0, 0), (0, hf), -8, text=f"{hf:.2f}")
-    s.dim(side, (L.D, 0), (L.D, hb), 8, text=f"{hb:.2f}")
     s.dim(side, (0, 0), (L.D, 0), -8)
-    # back view with USB port detail
-    back = _norm(project(fr, (L.W / 2, 500, 0), (0, 0, 1), (L.W / 2, 0, 0), 1.0, (0, 0)))
+    hl = side.to_sheet(L.D / 2, 6)
+    s.text(hl[0], hl[1], f"{c.halo_h:.1f} tall normal to the deck, parallel to it", 6, color=DIM, ha="center")
+    # back view of the tub with the USB port detail
+    back = _norm(project(parts.base(L), (L.W / 2, 500, 0), (0, 0, 1), (L.W / 2, 0, 0), 1.0, (0, 0)))
     back.origin = (30, 60)
     s.draw(back)
-    s.label(back, "BACK VIEW (looking at the USB port)", dy=-8)
+    s.label(back, "TUB, BACK VIEW (looking at the USB port)", dy=-8)
     uc = L.usb_center
     ux = L.W - uc.X  # back view is mirrored in X
-    uz = uc.Z - c.base_t
+    uz = uc.Z
     s.dim(back, (0, uz), (ux, uz), 22, horizontal=True, text=f"{L.W - ux:.2f} to centre")
-    s.dim(back, (ux + 16, -c.base_t), (ux + 16, uz), 0.1, horizontal=False, text=f"{uc.Z:.2f}", size=5.5)
+    s.dim(back, (ux + 16, 0), (ux + 16, uz), 0.1, horizontal=False, text=f"{uc.Z:.2f}", size=5.5)
     lb = back.to_sheet(ux + 19, uz)
     s.text(lb[0], lb[1], "port centre above the desk", 5.5, color=DIM)
     s.note(215, 105, [
         f"Port centre x = {uc.X:.2f} from the left edge, {uc.Z:.2f} above the desk",
         f"Thin wall {c.usb_thin_wall:.1f} with receptacle opening "
         f"{pc.usb_w + 2 * c.usb_open_clear:.2f} x {pc.usb_h + 2 * c.usb_open_clear:.2f} (R{1.2 + c.usb_open_clear:.1f})",
-        f"Outer recess {c.usb_recess[0]:.1f} x {c.usb_recess[1]:.1f} R{c.usb_recess[2]:.1f}, "
+        f"Outer recess {c.usb_recess[0]:.1f} x {c.usb_recess[1]:.1f} pill (R{c.usb_recess[2]:.1f}), "
         f"{c.wall - c.usb_thin_wall:.1f} deep, for the plug overmold",
         "Receptacle face ends flush with the recess floor: any USB-C cable fits,",
         "and the port captures the Pico's USB end (the clone has no holes there).",
-        f"Boss saddles: 8x R{L.p.fas.boss_d / 2 + L.p.tol.fit + 0.05:.2f} vertical grooves locate the frame",
-        "0.5 mm chamfers at both seams form V-grooves between colours",
+        f"Boss saddles: 8x R{L.p.fas.boss_d / 2 + L.p.tol.fit + 0.05:.2f} in the halo and the tub walls",
+        f"Halo face {c.halo_recess:.1f} behind the deck and the tub: a shadow line, lit from inside",
     ], 6.3, title="USB-C port & details")
     return s
 
 
 def sheet_base(L: Layout) -> Sheet:
     c, fas, pc = L.p.case, L.p.fas, L.p.pico
-    s = Sheet("BASE (BOTTOM LAYER)", L.ed.base_subtitle, 4, scale_note="1.3:1", edition=L.ed.title)
+    s = Sheet("TUB (FLOOR + WALLS)", L.ed.base_subtitle, 4, scale_note="1.3:1", edition=L.ed.title)
     b = parts.base(L)
     top = project(b, (L.W / 2, L.D / 2, 500), (0, 1, 0), (L.W / 2, L.D / 2, 0), 1.3, (0, 0), show_hidden=False)
     top = _norm(top)
@@ -475,11 +473,11 @@ def sheet_base(L: Layout) -> Sheet:
     s.ordinate(top, sorted(set(round(y, 2) for y in by)) + [0.0, L.D], "y", 0.0, 0.0, -10, fmt="{:.1f}")
     ph = [(L.loc_pico * Pos(pc.length - pc.hole_from_end, sy * pc.hole_spacing / 2, 0)).position for sy in (-1, 1)]
     lines = [
-        f"8x countersunk D{fas.m3_clear_d:.1f} / D{fas.m3_csk_d:.1f} x 90 deg (M3x8 ISO 10642)",
+        f"8x countersunk D{fas.m3_clear_d:.1f} / D{fas.m3_csk_d:.1f} x 90 deg (M3x8 ISO 10642), heads at the groove floor",
         f"Boss centres {c.boss_inset:.1f} from the edges; see ordinates",
         f"Pico standoffs D4.2 x {pc.standoff_h:.1f}, M2 pilot D{fas.m2_pilot_d:.1f}: "
         + ", ".join(f"({q.X:.2f}, {q.Y:.2f})" for q in ph),
-        "Pico centre rail + forward stop (USB end is held by the frame port)",
+        "Pico centre rail + forward stop (USB end is held by the port in the back wall)",
     ]
     lines += L.ed.base_notes(L)
     lh = L.led_holes
@@ -487,8 +485,8 @@ def sheet_base(L: Layout) -> Sheet:
         f"LED stick posts 4x D{c.led_post_d:.1f} x {c.led_post_h:.1f}, M2 pilot D{fas.m2_pilot_d:.1f} (2 sticks, LEDs up):",
         "   " + ", ".join(f"({q.X:.2f}, {q.Y:.2f})" for q in lh[:2]) + ",",
         "   " + ", ".join(f"({q.X:.2f}, {q.Y:.2f})" for q in lh[2:]),
-        f"Feet: 4x D{c.feet_d:.1f} x {c.feet_depth:.1f} recesses, {c.feet_inset:.1f} from the edges",
-        f"Locating lip {c.base_lip_t:.1f} x {c.base_lip_h:.1f} inside the frame (gaps at bosses & USB)",
+        f"Foot grooves 2x {c.foot_w:.1f} wide x {c.foot_groove:.1f} deep along the screw rows (TPU strips hide the heads)",
+        f"Walls {c.wall:.1f}, float chamfer {c.base_chamfer:.1f} x 45 at the bottom, {c.tub_top_chamfer:.1f} at the rim",
     ]
     s.note(262, 205, lines, 6.0, title="Features")
     return s
@@ -585,8 +583,8 @@ def section_png(L: Layout, path: Path):
     labels = L.ed.section_png_labels(L) + [
         (L.v_w * L.cos, L.z_top(L.v_w * L.cos) + 4.5, "1.9in display"),
         (L.pico_edge_y - 27, L.pico_z + 5.5, "Pico 2 on standoffs"), (L.D + 8.5, L.usb_center.Z - 0.5, "USB-C"),
-        (L.D + 8.5, L.H_b - 12, "frame"), (-8.5, 7.5, "frame"), (5, L.H_f + 4.5, "top plate"),
-        (30, -4.5, "base")]
+        (L.D + 8.5, L.H_b - 6.5, "halo"), (-8.5, 7.5, "tub"), (5, L.H_f + 4.5, "deck"),
+        (12, -4.5, "TPU foot")]
     for (yy, zz, txt) in labels:
         ax.text(yy * k, zz * k, txt, fontsize=15, ha="center", va="center", fontfamily=FONT, color=DIM)
     ax.text(L.D / 2 * k, (top + 18) * k, f"Section A-A  (x = {L.u_c:.1f} mm, front on the left)", fontsize=17,

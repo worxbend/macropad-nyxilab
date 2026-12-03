@@ -205,13 +205,19 @@ class Case:
     base_t: float = 3.0
     plate_t: float = 5.0
     wall: float = 3.0
-    corner_r: float = 7.0
-    top_chamfer: float = 1.0
-    base_chamfer: float = 0.8
+    corner_r: float = 7.0  # the most the corner bosses allow: 1.95 mm of wall stays behind them
+    # The look: a seamless tub (floor + walls), a thin translucent halo ring set back as a shadow
+    # line, and the deck (top plate) on top.  Every visible edge is a 45 degree cut: it prints on
+    # either side of the bed, where a round-over would not.
+    top_chamfer: float = 0.8  # the deck's "diamond cut" (it prints face down: a 45 degree overhang)
+    deck_under_chamfer: float = 0.3  # deck edge over the halo
+    halo_h: float = 2.4  # halo ring height, normal to the deck
+    halo_recess: float = 0.5  # halo face behind the deck and tub faces
+    tub_top_chamfer: float = 0.3  # tub rim under the halo
+    base_chamfer: float = 1.5  # float chamfer around the bottom: the tub hovers on its own shadow
     plate_lip_t: float = 1.6
-    plate_lip_h: float = 2.5
-    base_lip_t: float = 1.6
-    base_lip_h: float = 2.0
+    plate_lip_h: float = 3.9  # the deck's locating lip reaches through the halo, 1.5 mm into the tub
+    base_lip_t: float = 1.6  # sets the ballast's distance from the walls (the tub itself has no lip)
     boss_inset: float = 6.2  # boss centres from the outer faces
     # layout (plate frame)
     bar_pcb_u0: float = 6.5
@@ -230,11 +236,14 @@ class Case:
     window_margin: float = 0.15
     bar_v: float = 46.6  # bar display active-area centre (header towards the front)
     usb_thin_wall: float = 1.2
-    usb_recess: tuple = (14.0, 8.5, 3.0)  # w, h, r of the outer recess (cable overmold)
+    usb_recess: tuple = (14.0, 8.5, 4.2)  # w, h, r of the outer recess (cable overmold); r = h / 2: a pill
     usb_open_clear: float = 0.20
-    feet_d: float = 10.5
-    feet_depth: float = 1.0
-    feet_inset: float = 16.0
+    # two TPU foot strips under the front and back rows of screws: they hide all eight heads
+    foot_w: float = 7.6  # groove width: the 6.8 mm countersink heads + 0.4 mm per side
+    foot_groove: float = 1.0  # groove depth in the base; the screws' countersinks start at its floor
+    foot_t: float = 2.0  # strip thickness: 1 mm stands proud of the base
+    foot_fit: float = 0.05  # per side: TPU presses in and stays
+    foot_chamfer: float = 0.5
     logo_h: float = 9.0  # engraved moon-and-star mark on the back border; 0 = no logo
     logo_depth: float = 0.6
     sign_h: float = 40.0  # signature engraved under the base, height of the scribble; 0 = none

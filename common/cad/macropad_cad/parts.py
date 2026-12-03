@@ -1,10 +1,11 @@
 """The printed parts, built in world (assembled) coordinates.
 
-top_plate  - tilted switch/display plate with hanging screw bosses (colour A)
-frame      - wedge-shaped wall ring, carries the USB-C port (colour B)
-base       - flat bottom with Pico cradle, LED-stick posts, feet (colour A/C)
+top_plate  - the deck: tilted switch/display plate with hanging screw bosses (black, glossy face down)
+frame      - the halo: a thin translucent ring under the deck, set back as a glowing shadow line
+base       - the tub: floor and walls in one, USB-C port, Pico cradle, LED-stick posts, foot grooves
 bar_spine  - small clamp that holds the 2.25" bar display in its pocket
 ballast    - drop-in weight with cable lanes (see ballast.py)
+foot_front, foot_back - TPU strips in the base's grooves, over the eight screw heads
 
 The edition adds the centre-control mount (``L.ed.plate_cuts`` / ``base_features``)
 and its own parts (``L.ed.parts``, e.g. the rotary knob).
@@ -27,6 +28,7 @@ from build123d import (
     RectangleRounded,
     Rot,
     Sketch,
+    SlotCenterToCenter,
     Spline,
     Vector,
     chamfer,
@@ -89,7 +91,7 @@ def top_plate(L: Layout) -> Part:
 
     body = prism(outline(L), -1, L.H_b + 5) & plate_band(L, -T, 0)
     body = chamfer(outer_edges_of_face(body, L.plane.z_dir), c.top_chamfer)
-    body = chamfer(outer_edges_of_face(body, -L.plane.z_dir), 0.5)
+    body = chamfer(outer_edges_of_face(body, -L.plane.z_dir), c.deck_under_chamfer)
 
     # locating lip that drops inside the frame
     ring = outline(L, c.wall + tol.fit) - outline(L, c.wall + tol.fit + c.plate_lip_t)
@@ -177,25 +179,28 @@ def bar_cuts(L: Layout) -> Part:
 
 
 # ------------------------------------------------------------------- frame
+def _boss_saddles(L: Layout, z0: float) -> Part:
+    """The bosses' clearance through the walls (the corner and edge bosses stand partly in them)."""
+    fas, tol = L.p.fas, L.p.tol
+    cut = None
+    for _, x, y in L.bosses:
+        cyl_ = Pos(x, y, z0) * Cylinder(fas.boss_d / 2 + tol.fit + 0.05, BIG, align=CXY)
+        cut = cyl_ if cut is None else cut + cyl_
+    return cut
+
+
 @lru_cache(maxsize=None)
 def frame(L: Layout) -> Part:
-    p = L.p
-    c, tol, fas, pc = p.case, p.tol, p.fas, p.pico
-    ring = outline(L) - outline(L, c.wall)
-    body = prism(ring, c.base_t, L.H_b + 5) & plate_band(L, -BIG, -c.plate_t)
-    # V-grooves at the colour seams
-    body = chamfer(outer_edges_of_face(body, L.plane.z_dir), 0.5)
-    body = chamfer(outer_edges_of_face(body, Vector(0, 0, -1)), 0.5)
-    for _, x, y in L.bosses:
-        body -= Pos(x, y, 0) * Cylinder(fas.boss_d / 2 + tol.fit + 0.05, BIG, align=CXY)
+    """The halo: a thin ring between the tub and the deck, parallel to the deck.
 
-    # USB-C: thin wall that captures the receptacle + outer recess for the plug overmold
-    uc = L.usb_center
-    rw, rh, rr = c.usb_recess
-    body -= prism_y(uc.X, uc.Z, rw, rh, rr, L.usb_face_y, L.D + 1)
-    cl = c.usb_open_clear
-    body -= prism_y(uc.X, uc.Z, pc.usb_w + 2 * cl, pc.usb_h + 2 * cl, 1.2 + cl, L.D - c.wall - 1, L.D + 1)
-    return body
+    Its face sits ``halo_recess`` behind the deck and the tub, so it reads as a shadow line; printed
+    translucent, the LED sticks light it from inside.  It still takes the screws' clamp load, now a
+    short column between the deck and the tub's rim.
+    """
+    c = L.p.case
+    ring = outline(L, c.halo_recess) - outline(L, c.wall)
+    body = prism(ring, 0, L.H_b + 5) & plate_band(L, -c.plate_t - c.halo_h, -c.plate_t)
+    return body - _boss_saddles(L, 0)
 
 
 # -------------------------------------------------------------------- base
@@ -203,18 +208,20 @@ def frame(L: Layout) -> Part:
 def base(L: Layout, with_pico: bool = True, with_centre: bool = True) -> Part:
     """``with_centre``: the edition's mount (joystick posts; nothing for the rotary edition)."""
     p = L.p
-    c, tol, fas = p.case, p.tol, p.fas
-    body = prism(outline(L), 0, c.base_t)
+    c, fas, pc = p.case, p.fas, p.pico
+    # the tub: floor and walls in one piece, its rim parallel to the deck under the halo
+    walls = prism(outline(L) - outline(L, c.wall), 0, L.H_b + 5) & plate_band(L, -BIG, -c.plate_t - c.halo_h)
+    body = prism(outline(L), 0, c.base_t) + walls
     body = chamfer(outer_edges_of_face(body, Vector(0, 0, -1)), c.base_chamfer)
-    body = chamfer(outer_edges_of_face(body, Vector(0, 0, 1)), 0.5)
+    body = chamfer(outer_edges_of_face(body, L.plane.z_dir), c.tub_top_chamfer)
+    body -= _boss_saddles(L, c.base_t)
 
-    # locating lip inside the frame, interrupted at the bosses and the USB end
-    ring = outline(L, c.wall + tol.fit) - outline(L, c.wall + tol.fit + c.base_lip_t)
-    lip = prism(ring, c.base_t - 0.5, c.base_t + c.base_lip_h)
-    for _, x, y in L.bosses:
-        lip -= Pos(x, y, 0) * Cylinder(fas.boss_d / 2 + 1.0, BIG, align=CXY)
-    lip -= box(L.pico_x - 13, L.pico_x + 13, L.D - 12, L.D, 0, 20)
-    body += lip
+    # USB-C: thin wall that captures the receptacle + a pill-shaped recess for the plug overmold
+    uc = L.usb_center
+    rw, rh, rr = c.usb_recess
+    body -= prism_y(uc.X, uc.Z, rw, rh, rr, L.usb_face_y, L.D + 1)
+    cl = c.usb_open_clear
+    body -= prism_y(uc.X, uc.Z, pc.usb_w + 2 * cl, pc.usb_h + 2 * cl, 1.2 + cl, L.D - c.wall - 1, L.D + 1)
 
     # Pico 2 cradle (two standoffs, centre rail, forward stop), LED stick posts, centre-control mount
     if with_pico:
@@ -223,16 +230,16 @@ def base(L: Layout, with_pico: bool = True, with_centre: bool = True) -> Part:
     if with_centre:
         body = L.ed.base_features(L, body)
 
-    # countersunk case screws
+    # countersunk case screws, their heads at the floor of the foot grooves
+    g = c.foot_groove
     csk_h = (fas.m3_csk_d - fas.m3_clear_d) / 2
     for _, x, y in L.bosses:
         body -= Pos(x, y, -1) * Cylinder(fas.m3_clear_d / 2, c.base_t + 2, align=CXY)
-        body -= Pos(x, y, -0.01) * Cone(fas.m3_csk_d / 2, fas.m3_clear_d / 2, csk_h, align=CXY)
+        body -= Pos(x, y, g - 0.01) * Cone(fas.m3_csk_d / 2, fas.m3_clear_d / 2, csk_h, align=CXY)
 
-    # rubber feet recesses
-    fi = c.feet_inset
-    for x, y in ((fi, fi), (L.W - fi, fi), (fi, L.D - fi), (L.W - fi, L.D - fi)):
-        body -= Pos(x, y, -0.1) * Cylinder(c.feet_d / 2, c.feet_depth + 0.1, align=CXY)
+    # the grooves for the two foot strips, one over each row of screws
+    for y in foot_rows(L):
+        body -= Pos(0, 0, -1) * extrude(foot_slot(L, y, 0.0), amount=g + 1)
 
     if c.sign_h:
         # turned over about y: it is read from below, with the pad rolled over sideways
@@ -306,6 +313,29 @@ def caption(text: str, unit: float, stroke: float) -> Sketch:
             sketch += trace(line, stroke)
         x += advance + SIGN_LETTER_GAP
     return sketch
+
+
+def foot_rows(L: Layout) -> tuple[float, float]:
+    """World y of the two screw rows (front, back); the strips run along them."""
+    rows = sorted({round(y, 6) for _, _, y in L.bosses})
+    assert len(rows) == 2, "the foot strips expect the bosses in a front and a back row"
+    return rows[0], rows[1]
+
+
+def foot_slot(L: Layout, y: float, inset: float) -> Sketch:
+    """A stadium along a row of screws; its round ends are concentric with the corner screws."""
+    c = L.p.case
+    x0 = min(x for _, x, yy in L.bosses if abs(yy - y) < 1e-6)
+    x1 = max(x for _, x, yy in L.bosses if abs(yy - y) < 1e-6)
+    return Pos((x0 + x1) / 2, y) * SlotCenterToCenter(x1 - x0, c.foot_w - 2 * inset)
+
+
+def foot_strip(L: Layout, front: bool) -> Part:
+    """TPU strip pressed into a groove: 1 mm in the base, 1 mm standing proud as the foot."""
+    c = L.p.case
+    y = foot_rows(L)[0 if front else 1]
+    strip = Pos(0, 0, c.foot_groove - c.foot_t) * extrude(foot_slot(L, y, c.foot_fit), amount=c.foot_t)
+    return chamfer(outer_edges_of_face(strip, Vector(0, 0, -1)), c.foot_chamfer)
 
 
 def _pico_cradle(L: Layout, body: Part) -> Part:
@@ -404,6 +434,8 @@ def print_pose(name: str, part: Part, L: Layout) -> Part:
     """Rotate/translate a world-space part onto the build plate (z >= 0, centred)."""
     if name == "top_plate" or name.startswith("fit_plate"):
         part = Rot(180 - L.p.case.tilt_deg, 0, 0) * part
+    elif name == "frame":
+        part = Rot(-L.p.case.tilt_deg, 0, 0) * part  # the halo lies flat, its deck side up
     elif name == "bar_spine":
         part = bar_spine_local(L)
     else:
@@ -421,6 +453,8 @@ def all_parts(L: Layout) -> dict[str, Part]:
         "base": base(L),
         "bar_spine": bar_spine(L),
         "ballast": ballast(L),
+        "foot_front": foot_strip(L, front=True),
+        "foot_back": foot_strip(L, front=False),
     }
     out.update(L.ed.parts(L))
     return out
