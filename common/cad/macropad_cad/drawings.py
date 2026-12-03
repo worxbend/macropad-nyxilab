@@ -123,10 +123,10 @@ class Sheet:
     # ------------------------------------------------------------- views
     def draw(self, v: View, lw=0.7, hidden_lw=0.35):
         for pl in v.hidden:
-            xs, ys = zip(*(v.to_sheet(*p) for p in pl))
+            xs, ys = zip(*(v.to_sheet(*p) for p in pl), strict=True)
             self.ax.plot(xs, ys, color=HID, lw=hidden_lw, ls=(0, (2.2, 1.6)), solid_capstyle="round")
         for pl in v.visible:
-            xs, ys = zip(*(v.to_sheet(*p) for p in pl))
+            xs, ys = zip(*(v.to_sheet(*p) for p in pl), strict=True)
             self.ax.plot(xs, ys, color=INK, lw=lw, solid_capstyle="round")
 
     def label(self, v: View, s: str, dy=-9):
@@ -235,7 +235,7 @@ def section_polys(shape, x: float):
 
 
 def _signed_area(pts):
-    return 0.5 * sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))
+    return 0.5 * sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1], strict=True))
 
 
 def draw_section(sheet: "Sheet", polys, scale, origin, face="#ffffff", edge=INK, hatch="////", lw=0.6, alpha=1.0):
@@ -543,7 +543,7 @@ def template_1to1(L: Layout, path: Path):
     v = project(plate_local(L), (0, 0, 500), (0, 1, 0), (0, 0, 0), 1.0, (0, 0), show_hidden=False)
     ox, oy = (A4[0] - L.W) / 2, (A4[1] - L.V) / 2 + 8
     for pl in v.visible:
-        xs, ys = zip(*((ox + x, oy + y) for x, y in pl))
+        xs, ys = zip(*((ox + x, oy + y) for x, y in pl), strict=True)
         ax.plot(xs, ys, color=INK, lw=0.5)
     for k in L.keys:
         ax.plot([ox + k.u - 3, ox + k.u + 3], [oy + k.v] * 2, color=DIM, lw=0.3)

@@ -68,7 +68,7 @@ def edge_segments(shape, max_seg: float = 1.0):
             pts = [e.position_at(i / n) for i in range(n + 1)]
         except Exception:
             continue
-        for a, b in zip(pts[:-1], pts[1:]):
+        for a, b in zip(pts[:-1], pts[1:], strict=True):
             segs.append((a.X, a.Y, a.Z))
             segs.append((b.X, b.Y, b.Z))
     return np.array(segs, dtype=np.float64).reshape(-1, 3)

@@ -79,7 +79,7 @@ def blob(ax, x, y, r=1.5):
 def figure_diode():
     fig, axes = plt.subplots(1, 4, figsize=(15, 4.4))
     titles = ["1  Switch from below", "2  Bend the diode", "3  Solder the anode to pin A", "4  The band points to the row wire"]
-    for ax, t in zip(axes, titles):
+    for ax, t in zip(axes, titles, strict=True):
         ax.set_xlim(-14, 14)
         ax.set_ylim(-14, 14)
         ax.set_aspect("equal")

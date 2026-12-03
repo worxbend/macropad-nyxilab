@@ -134,7 +134,7 @@ def plate_panel(ax, L, v, rotary: bool):
         cx, cy = mx(k.u), k.v
         ax.add_patch(Rectangle((cx - sw.hole / 2, cy - sw.hole / 2), sw.hole, sw.hole, fc="#ffffff", ec=INK, lw=0.9))
         ax.text(cx, cy - 4.6, f"K{r}{k.col}", ha="center", fontsize=6.5, fontfamily=FONT, color="#6b7280")
-        for p, col in ((pinA, ROW_COLORS[r]), (pinB, COL_COLORS[k.col])):
+        for p, _col in ((pinA, ROW_COLORS[r]), (pinB, COL_COLORS[k.col])):
             x, y = pin(k.u, k.v, p)
             ax.add_patch(Circle((x, y), 1.0, fc="#fde68a", ec="#92400e", lw=0.6))
         # diode: from pin A down to the row bus, band (cathode) at the row end
@@ -161,7 +161,7 @@ def plate_panel(ax, L, v, rotary: bool):
             path = [(xb, y), (xl, y), (xl, det), (xr, det), (xr, y), (xa, y)]
         else:
             path = [(xb, y), (xa, y)]
-        xs, ys = zip(*path)
+        xs, ys = zip(*path, strict=True)
         ax.plot(xs, ys, color=col, lw=1.8, zorder=2, solid_capstyle="round")
         ax.text(xb - 3.0, y, f"ROW{r} GP{v['ROW_PINS'][r]}", ha="right", va="center", fontsize=6.8, fontfamily=FONT,
                 color=col, weight="bold")
@@ -214,7 +214,7 @@ def base_panel(ax, L, v):
     labels = [(40, "VBUS", "-> 1N4001 -> LEDs 5V", "#dc2626"), (38, "GND", "LEDs (+ encoder)", "#111827"),
               (36, "3V3", "displays, stick/encoder", "#dc2626"), (34, "GP28", "LED DIN (330 R)", "#c026d3"),
               (33, "AGND", "joystick GND", "#111827")]
-    for pin, name, what, col in labels:
+    for pin, _name, _what, col in labels:
         i = 40 - pin
         y = py1 - pc.first_pin - i * pitch
         x = px + pc.row_spacing / 2

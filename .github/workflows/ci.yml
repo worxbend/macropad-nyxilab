@@ -98,7 +98,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: 'pip install --only-binary :all: --require-hashes -r .github/requirements/tools.txt'
-      - name: Python lint (pyflakes rules only)
-        run: ruff check --select F --line-length 120 tools common/cad joystick/cad rotary/cad
+      # pyflakes + bugbear, less two that do not apply: B008 (the Edition's default params are frozen
+      # dataclasses) and B019 (lru_cache on methods: each Edition is a module-level singleton)
+      - name: Python lint (pyflakes + bugbear rules)
+        run: ruff check --select F,B --ignore B008,B019 --line-length 120 tools common/cad joystick/cad rotary/cad
       - name: Build the site
         run: python tools/build_site.py

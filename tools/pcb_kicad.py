@@ -92,7 +92,7 @@ class Board:
         polygons = [clean(poly) for poly in polygons]
         for poly in polygons:
             pts = [to_board(x, y) for x, y in poly]
-            for a, b in zip(pts, pts[1:] + pts[:1]):
+            for a, b in zip(pts, pts[1:] + pts[:1], strict=True):
                 seg = pcbnew.PCB_SHAPE(self.board)
                 seg.SetShape(pcbnew.SHAPE_T_SEGMENT)
                 seg.SetStart(pt(*a))
@@ -293,7 +293,7 @@ def clean(poly: list, eps: float = 0.01) -> list:
 
 
 def area(poly: list) -> float:
-    return sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1])) / 2
+    return sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1], strict=True)) / 2
 
 
 def point_in(x: float, y: float, poly: list) -> bool:
