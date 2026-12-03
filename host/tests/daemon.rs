@@ -257,6 +257,31 @@ fn nyxctl_round_trip_over_the_socket() {
 }
 
 #[test]
+fn socket_dir_is_created_private_and_a_shared_one_is_refused() {
+    use std::os::unix::fs::PermissionsExt;
+    let _files = files();
+    let tmp = TempDir::new("sockdir");
+
+    // a missing directory (the /tmp/nyxd-<uid> fallback) is made owner-only
+    let fresh = tmp.path().join("run").join("nyxd.sock");
+    let mut r = rig();
+    r.d.listen(&fresh).unwrap();
+    assert_eq!(std::fs::metadata(fresh.parent().unwrap()).unwrap().permissions().mode() & 0o777, 0o700);
+    r.d.close();
+
+    // one other users can write to: neither nyxd nor nyxctl uses a socket there
+    let shared = tmp.path().join("shared");
+    std::fs::create_dir(&shared).unwrap();
+    std::fs::set_permissions(&shared, std::fs::Permissions::from_mode(0o777)).unwrap();
+    let path = shared.join("nyxd.sock");
+    let err = rig().d.listen(&path).unwrap_err();
+    assert_eq!(err.kind(), std::io::ErrorKind::PermissionDenied);
+    assert!(!path.exists());
+    let err = request(&json!({"cmd": "status"}), &path).unwrap_err();
+    assert_eq!(err.kind(), std::io::ErrorKind::PermissionDenied);
+}
+
+#[test]
 fn player_follows_playerctl_and_its_keys_control_the_player_shown() {
     let _files = files();
     let tmp = TempDir::new("player");

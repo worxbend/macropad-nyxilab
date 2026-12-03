@@ -37,12 +37,32 @@ pub type Clock = Box<dyn Fn() -> f64>;
 /// Runs a command for a HOST key, detached (the tests record it instead).
 pub type Spawner = Box<dyn FnMut(Command)>;
 
-/// The control socket nyxctl uses: $XDG_RUNTIME_DIR/nyxd.sock, else /tmp/nyxd-<uid>.sock.
+/// The control socket nyxctl uses: $XDG_RUNTIME_DIR/nyxd.sock, else /tmp/nyxd-<uid>/nyxd.sock
+/// (a directory of our own, so another user cannot put a socket where nyxctl looks).
 pub fn control_path() -> PathBuf {
     match std::env::var_os("XDG_RUNTIME_DIR") {
         Some(run) => PathBuf::from(run).join("nyxd.sock"),
-        None => PathBuf::from(format!("/tmp/nyxd-{}.sock", unsafe { libc::getuid() })),
+        None => PathBuf::from(format!("/tmp/nyxd-{}", unsafe { libc::getuid() })).join("nyxd.sock"),
     }
+}
+
+/// The socket's directory must be ours and closed to other users: in one they can write to, a
+/// socket planted there would receive what nyxctl sends, and nyxd could not replace it.
+fn check_socket_dir(socket: &Path) -> io::Result<()> {
+    use std::os::unix::fs::MetadataExt;
+    let dir = match socket.parent() {
+        Some(d) if !d.as_os_str().is_empty() => d,
+        _ => Path::new("."),
+    };
+    let meta = std::fs::symlink_metadata(dir)?;
+    let uid = unsafe { libc::getuid() };
+    if !meta.is_dir() || meta.uid() != uid || meta.mode() & 0o022 != 0 {
+        return Err(io::Error::new(
+            io::ErrorKind::PermissionDenied,
+            format!("{} must be a directory owned by uid {uid} and writable only by it", dir.display()),
+        ));
+    }
+    Ok(())
 }
 
 /// A [keys] command: through /bin/sh.
@@ -415,6 +435,11 @@ impl Daemon {
     // --------------------------------------------------------------- control
     /// Listen for nyxctl on `path` (owner-only permissions).
     pub fn listen(&mut self, path: &Path) -> io::Result<()> {
+        if let Some(dir) = path.parent().filter(|d| !d.as_os_str().is_empty() && !d.exists()) {
+            use std::os::unix::fs::DirBuilderExt;
+            std::fs::DirBuilder::new().mode(0o700).create(dir)?; // the /tmp fallback
+        }
+        check_socket_dir(path)?;
         if path.exists() {
             if UnixStream::connect(path).is_ok() {
                 return Err(io::Error::new(io::ErrorKind::AddrInUse, "nyxd is already running"));
@@ -434,7 +459,8 @@ impl Daemon {
         let Some((listener, _)) = &self.server else { return };
         let Ok((conn, _)) = listener.accept() else { return };
         let _ = conn.set_nonblocking(false);
-        let _ = conn.set_read_timeout(Some(Duration::from_secs(1)));
+        // nyxctl writes its line right after connecting; a silent client must not stall the loop for long
+        let _ = conn.set_read_timeout(Some(Duration::from_millis(250)));
         let mut line = String::new();
         let reply = match BufReader::new(&conn).take_line(&mut line) {
             Ok(()) => match serde_json::from_str::<Value>(line.trim()) {
@@ -607,6 +633,7 @@ impl<R: BufRead> TakeLine for R {
 
 /// Send one request to a running daemon (what nyxctl does).
 pub fn request(req: &Value, path: &Path) -> io::Result<Value> {
+    check_socket_dir(path)?;
     let conn = UnixStream::connect(path)?;
     conn.set_read_timeout(Some(Duration::from_secs(2)))?;
     (&conn).write_all(format!("{req}\n").as_bytes())?;
