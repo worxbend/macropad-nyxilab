@@ -1,7 +1,7 @@
 # Publishes a GitHub release on every v* tag: one zip per edition with the 3MF, STEP and STL
 # files, the drawings (incl. the 1:1 top-plate template), the renders, and the build guide
-# (tools/release_archive.py). The CAD outputs are committed, so this only re-runs the CAD
-# checks and packs files.
+# (tools/release_archive.py). The CAD outputs are committed, except STEP: this re-runs the CAD
+# checks, builds the STEP files and packs files.
 name: Release
 
 on:
@@ -25,6 +25,8 @@ jobs:
       - run: 'pip install --only-binary :all: --require-hashes -r .github/requirements/cad.txt'
       - run: python joystick/cad/build.py check
       - run: python rotary/cad/build.py check
+      - run: python joystick/cad/build.py step  # STEP is not committed
+      - run: python rotary/cad/build.py step
       - run: python tools/release_archive.py "$GITHUB_REF_NAME"
       - name: Publish the release
         env:

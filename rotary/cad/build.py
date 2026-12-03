@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the rotary edition of the case.  Run from anywhere:
 
-    python rotary/cad/build.py [check|export|render|drawings|all] [--no-freecad]
+    python rotary/cad/build.py [check|export|step|render|drawings|all] [--no-freecad]
 
 Outputs: rotary/cad/exports/ and docs/images/rotary/.  Needs the shared package in
 common/cad (installed into the repo's .venv by `make setup`).

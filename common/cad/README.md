@@ -23,6 +23,7 @@ Frame and bar spine come out identical in both editions.
 python3 -m venv .venv && .venv/bin/pip install -e "common/cad[render]"   # or `make setup` from the repo root
 .venv/bin/python joystick/cad/build.py check      # fit / interference / printability checks
 .venv/bin/python joystick/cad/build.py export     # STEP, STL, 3MF, GLB (+ FreeCAD)
+.venv/bin/python joystick/cad/build.py step       # only STEP (not committed)
 .venv/bin/python joystick/cad/build.py render     # renders into docs/images/joystick
 .venv/bin/python joystick/cad/build.py drawings   # blueprints into joystick/cad/exports/drawings
 .venv/bin/python joystick/cad/build.py all        # everything (~2.5 min with FreeCAD)
@@ -85,7 +86,7 @@ cli.py         the build.py command line
 | Folder | Content |
 |---|---|
 | `stl/`, `3mf/` | print-ready parts in print orientation; `fit-tests/` coupons |
-| `step/` | each part in assembled position (editable in any CAD), full colour assembly, reference components |
+| `step/` | each part in assembled position (editable in any CAD), full colour assembly, reference components. Not committed: `build.py step` (or `export`) writes it, and each release zip has it |
 | `freecad/` | `nyxilab_macropad_<edition>.FCStd`: printed parts, reference components, a layout spreadsheet |
 | `gltf/` | coloured assembly / case for viewers (`docs/viewer.html` embeds both editions) |
 | `drawings/` | `nyxilab_macropad_<edition>_blueprints.pdf` (5 × A3), per-sheet SVG, `template_top_plate_1to1.pdf` |

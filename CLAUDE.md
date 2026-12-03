@@ -14,7 +14,8 @@ Two editions differ only in the centre control: **joystick** (KY-023) and **rota
 Four projects plus the shared code, and the host bridge:
 
 - `joystick/cad`, `rotary/cad` - one `edition.py` each (the centre control's geometry, checks, drawing notes), a
-  `build.py`, and the committed outputs in `exports/` (STL, 3MF, STEP, FreeCAD, GLB, blueprints, manifest, checks).
+  `build.py`, and the committed outputs in `exports/` (STL, 3MF, FreeCAD, GLB, blueprints, manifest, checks; STEP is gitignored,
+  built by `build.py step` in the release job).
 - `joystick/firmware`, `rotary/firmware` - PlatformIO projects: `include/config.h` (pins), `src/keymap.cpp`, the
   centre control (`stick.cpp` / `knob.cpp` implementing `app::Centre`), `main.cpp` (4 lines), `test/`, `dist/` (UF2s).
 - `common/cad/macropad_cad` - the shared case model (build123d), which calls the edition through `Edition` hooks.

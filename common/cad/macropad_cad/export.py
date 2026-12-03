@@ -80,6 +80,31 @@ def _write_3mf(path: Path, items: list[tuple[str, object, str]]):
     mesher.write(str(path))
 
 
+def _part_step(out: Path, L: Layout, name: str, part) -> None:
+    export_step(_colored(part, name, part_color(L.ed, name)), str(out / "step" / f"{name}.step"))
+
+
+def _assembly_steps(out: Path, L: Layout) -> None:
+    asm = assembly(L)
+    export_step(asm, str(out / "step" / "macropad_assembly.step"))
+    comps_only = Compound(label="reference_components", children=[c for c in asm.children if c.label == "components"])
+    export_step(comps_only, str(out / "step" / "reference_components.step"))
+
+
+def export_steps(out: Path, L: Layout, verbose: bool = True) -> None:
+    """Only the STEP files (each part in world coordinates, the assembly, the reference components).
+    They are not committed: the release job builds them with ``build.py step``."""
+    out = Path(out)
+    (out / "step").mkdir(parents=True, exist_ok=True)
+    for name, part in parts.all_parts(L).items():
+        _part_step(out, L, name, part)
+        if verbose:
+            print(f"  step/{name}.step")
+    _assembly_steps(out, L)
+    if verbose:
+        print("  step/macropad_assembly.step, step/reference_components.step")
+
+
 def export_all(out: Path, L: Layout, freecad: bool = True, verbose: bool = True) -> dict:
     out = Path(out)
     notes = {**PRINT_NOTES, **L.ed.print_notes}
@@ -89,7 +114,7 @@ def export_all(out: Path, L: Layout, freecad: bool = True, verbose: bool = True)
 
     world = parts.all_parts(L)
     for name, part in world.items():
-        export_step(_colored(part, name, part_color(L.ed, name)), str(out / "step" / f"{name}.step"))
+        _part_step(out, L, name, part)
         posed = parts.print_pose(name, part, L)
         export_stl(posed, str(out / "stl" / f"{name}.stl"), tolerance=0.01, angular_tolerance=0.08)
         _write_3mf(out / "3mf" / f"{name}.3mf", [(name, posed, part_color(L.ed, name))])
@@ -112,10 +137,7 @@ def export_all(out: Path, L: Layout, freecad: bool = True, verbose: bool = True)
         _write_3mf(out / "3mf" / "fit-tests" / f"{name}.3mf", [(name, coupon, "#E8B64C")])
         manifest["fit_tests"][name] = [round(bb.size.X, 1), round(bb.size.Y, 1), round(bb.size.Z, 1)]
 
-    asm = assembly(L)
-    export_step(asm, str(out / "step" / "macropad_assembly.step"))
-    comps_only = Compound(label="reference_components", children=[c for c in asm.children if c.label == "components"])
-    export_step(comps_only, str(out / "step" / "reference_components.step"))
+    _assembly_steps(out, L)
     export_gltf(_fresh_mesh(assembly_flat(L)), str(out / "gltf" / "macropad_assembly.glb"), binary=True,
                 linear_deflection=0.05, angular_deflection=0.3)
     export_gltf(_fresh_mesh(assembly_flat(L, with_components=False)), str(out / "gltf" / "macropad_case.glb"), binary=True,

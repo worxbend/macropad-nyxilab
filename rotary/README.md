@@ -7,7 +7,7 @@ middle: volume, undo/redo, scrolling, zoom, per layer, and a click.
 
 | | |
 |---|---|
-| `cad/` | the case of this edition: `edition.py` (the encoder mount, the knob), `build.py`, and the generated `exports/` (STL, 3MF, STEP, FreeCAD, GLB, blueprints) |
+| `cad/` | the case of this edition: `edition.py` (the encoder mount, the knob), `build.py`, and the generated `exports/` (STL, 3MF, FreeCAD, GLB, blueprints; STEP is built by `build.py step` and ships in the release zip) |
 | `firmware/` | the PlatformIO project: `include/config.h` (pins), `src/keymap.cpp` (layers + knob binding per layer + presets), `src/knob.cpp` (the knob as the app's centre control), `src/quad_decoder.h`, `test/`, `dist/` (prebuilt UF2) |
 
 The case model itself and the firmware's engine, USB, displays and LEDs are shared

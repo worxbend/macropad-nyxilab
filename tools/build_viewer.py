@@ -33,7 +33,7 @@ def edition(name: str) -> dict:
         ["USB-C", f"centred, {lay['usb center'][2]:.1f} mm above desk"],
         ["Fit checks", f"{chk['pairs']} pairs · {chk['failing']} clashes", "ok" if chk["failing"] == 0 else ""],
     ]
-    files = [f"{name}/cad/exports/3mf/ — print-ready parts", f"{name}/cad/exports/step/ — editable solids",
+    files = [f"{name}/cad/exports/3mf/ — print-ready parts", "step/ in the release zip — editable solids",
              f"{name}/cad/exports/freecad/nyxilab_macropad_{name}.FCStd",
              f"{name}/cad/exports/drawings/nyxilab_macropad_{name}_blueprints.pdf",
              f"{name}/firmware/dist/nyxilab-macropad-{name}-pico2.uf2"]

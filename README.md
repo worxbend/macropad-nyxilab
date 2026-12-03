@@ -146,7 +146,7 @@ four projects and the stuff they share:
 
 ```
 joystick/
-  cad/               the joystick edition's case: edition.py + build.py, exports/ (STL, 3MF, STEP, FreeCAD, GLB, blueprints)
+  cad/               the joystick edition's case: edition.py + build.py, exports/ (STL, 3MF, FreeCAD, GLB, blueprints; STEP in the release zip)
   firmware/          its PlatformIO project: config.h, keymap.cpp, the stick, tests, dist/*.uf2
 rotary/
   cad/               the rotary edition's case: the encoder mount + the knob, exports/

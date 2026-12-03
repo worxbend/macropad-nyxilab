@@ -6,6 +6,8 @@ __pycache__/
 *.egg-info/
 *.pyc
 */cad/exports/**/_job.json
+# STEP is built, not committed: `build.py step` (the release job ships it in each edition zip)
+*/cad/exports/step/
 *.FCBak
 
 # PlatformIO

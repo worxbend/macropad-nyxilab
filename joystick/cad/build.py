@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the joystick edition of the case.  Run from anywhere:
 
-    python joystick/cad/build.py [check|export|render|drawings|all] [--no-freecad]
+    python joystick/cad/build.py [check|export|step|render|drawings|all] [--no-freecad]
 
 Outputs: joystick/cad/exports/ and docs/images/joystick/.  Needs the shared package in
 common/cad (installed into the repo's .venv by `make setup`).

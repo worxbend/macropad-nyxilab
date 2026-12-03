@@ -2,6 +2,7 @@
 
     python build.py check      fit / interference checks (non-zero exit on an overlap or a negative clearance)
     python build.py export     STEP, STL, 3MF, GLB (+ FreeCAD if FREECAD_CMD is set)
+    python build.py step       only the STEP files (not committed; the release job runs this)
     python build.py render     PNG renders into docs/images/<edition> (needs a GPU/EGL context)
     python build.py drawings   blueprint PDF/SVG + 1:1 template
     python build.py all        everything above, in that order
@@ -47,6 +48,13 @@ def cmd_export(L: Layout, exports: Path, freecad: bool = True) -> int:
     return 0
 
 
+def cmd_step(L: Layout, exports: Path) -> int:
+    from .export import export_steps
+
+    export_steps(exports, L)
+    return 0
+
+
 def cmd_render(L: Layout, images: Path) -> int:
     from .renders import render_all
 
@@ -73,7 +81,7 @@ def main(edition: Edition, project_dir: Path, argv=None) -> int:
     images = repo / "docs" / "images" / edition.name
     ap = argparse.ArgumentParser(prog=f"{edition.name}/cad/build.py",
                                  description=f"Build the {edition.name} edition of the case.")
-    ap.add_argument("command", choices=["check", "export", "render", "drawings", "all"])
+    ap.add_argument("command", choices=["check", "export", "step", "render", "drawings", "all"])
     ap.add_argument("--no-freecad", action="store_true", help="skip the FreeCAD document")
     a = ap.parse_args(argv)
     L = Layout(edition)
@@ -81,6 +89,7 @@ def main(edition: Edition, project_dir: Path, argv=None) -> int:
     steps = {
         "check": [lambda: cmd_check(L, exports)],
         "export": [lambda: cmd_export(L, exports, not a.no_freecad)],
+        "step": [lambda: cmd_step(L, exports)],
         "render": [lambda: cmd_render(L, images)],
         "drawings": [lambda: cmd_drawings(L, exports, images)],
     }
