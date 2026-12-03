@@ -121,7 +121,7 @@ class RotaryEdition(Edition):
     underside_extra_parts = ("knob",)
     sweep_exclude = ("knob",)  # the knob is the thing that spins
     tilt_label_frac = 0.72
-    bom_printed = [["knob (colour B)", "1", "PLA/PETG, top face down, press fit"]]
+    bom_printed = [["knob (silver)", "1", "PLA/PETG, top face down, press fit"]]
     bom_hardware = [["M7 nut + washer (KY-040 kit)", "1", "encoder panel mount"]]
     fit_lines_after_bar = ["fit_plate_enc   encoder mount: M7 bushing hole, square key pocket, nut clamp"]
     fit_lines_after_usb = ["knob            print it early too: it should press onto the D-shaft firmly"]

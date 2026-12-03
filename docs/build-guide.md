@@ -12,21 +12,21 @@ No hand wiring: the [PCB build](pcb-build.md) replaces every wire inside the cas
 
 | Stage | What you do | Time |
 |---|---|---|
-| [1 · Prepare](#1-prepare) | parts, tools, inserts, switches and modules into the plate | 1 h |
+| [1 · Prepare](#1-prepare) | parts, tools, inserts, switches and modules into the deck | 1 h |
 | [2 · Solder the matrix](#2-solder-the-matrix) | 12 diodes, 4 row wires, 3 column wires | 2-3 h |
 | [3 · Solder the modules](#3-solder-the-modules) | wires onto the displays, the centre control, the LED sticks | 2 h |
 | [4 · Wire the Pico](#4-wire-the-pico) | all 31 wires onto the Pico | 1-2 h |
 | [5 · Flash the firmware](#5-flash-the-firmware) | UF2 onto the Pico, bench test | 10 min |
-| [6 · Assemble](#6-assemble) | everything into the base, close the case | 30 min |
+| [6 · Assemble](#6-assemble) | everything into the tub, close the case, foot strips on | 30 min |
 
 ## 1. Prepare
 
 1. Collect the parts and tools: [bill of materials](assembly.md#bill-of-materials),
    [soldering tools](soldering.md#tools-and-materials).
 2. Print the fit tests, then the case: [printing](printing.md).
-3. Press the 8 heat-set inserts into the top plate and stick the feet under the base:
-   [assembly, step 1](assembly.md#1--prepare-the-printed-parts).
-4. Clip the 12 switches into the plate. Screw in both displays. Rotary edition: fit the
+3. Press the 8 heat-set inserts into the deck (the top plate) and try the two TPU foot
+   strips in their grooves under the tub: [assembly, step 1](assembly.md#1--prepare-the-printed-parts).
+4. Clip the 12 switches into the deck. Screw in both displays. Rotary edition: fit the
    encoder with its nut. [Assembly, step 2](assembly.md#2--build-the-top-plate).
 
 **Test:** every switch sits flush, both clips snapped. No display moves in its pocket.
@@ -133,13 +133,14 @@ Then copy the UF2 onto the drive as before.
 
 Unplug the USB cable first.
 
-1. Screw the two LED sticks onto their posts in the base, LEDs up, 2 × M2×5 each.
-2. Put the frame on the base.
-3. Joystick edition: screw the joystick onto its four posts, 4 × M3×6.
-4. Tilt the Pico into the USB opening in the back wall and fix it with 2 × M2×5.
-5. Fold the wires in. Keep them off the LEDs and away from the stick or the encoder.
-6. Lower the top plate onto the frame. Turn the pad over and drive the 8 × M3×8 screws
-   in a cross pattern. Do not overtighten.
+1. Screw the two LED sticks onto their posts in the tub, LEDs up, 2 × M2×5 each.
+2. Joystick edition: screw the joystick onto its four posts, 4 × M3×6.
+3. Tilt the Pico into the USB opening in the tub's back wall and fix it with 2 × M2×5.
+4. Drop in the ballast and fold the wires into its trenches. Keep them off the LEDs and
+   away from the stick or the encoder.
+5. Set the halo on the tub's rim and lower the deck onto it. Turn the pad over and drive
+   the 8 × M3×8 screws in a cross pattern. Do not overtighten.
+6. Press the two foot strips into their grooves over the screw heads.
 7. Fit the keycaps. Rotary edition: press the knob on until it stops.
 
 Details for every step: [assembly, steps 5 and 6](assembly.md#5--mount-the-led-sticks-the-joystick-and-the-pico-in-the-base).

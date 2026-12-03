@@ -3,14 +3,14 @@
 How the requirements turned into the case, why each part is held the way it is,
 and what is verified automatically on every build.
 
-There are two editions of the same case. They share the frame, the bar-display spine,
+There are two editions of the same case. They share the halo, the bar-display spine,
 the layout, the electronics and the firmware, and differ only in the centre control:
 
 - **joystick edition**: KY-023 thumbstick ([`joystick/`](../joystick), files in `joystick/cad/exports/`)
 - **rotary edition**: KY-040 rotary encoder with a printed Ø48 knob ([`rotary/`](../rotary), files in `rotary/cad/exports/`)
 
 The case model is one shared package (`common/cad/macropad_cad`); each edition adds its
-centre control in its own `cad/edition.py`. Frame and bar spine come out identical.
+centre control in its own `cad/edition.py`. Halo, bar spine and foot strips come out identical.
 
 Both have two RGB LED sticks on the base.
 
@@ -23,12 +23,12 @@ Both have two RGB LED sticks on the base.
 | Requirement | Where it is solved |
 |---|---|
 | Wedge case, USB-C at the back, low and centred | 10° slope, port 8.6 mm above the desk, centred on the back wall |
-| Top plate / centre plate in another colour / bottom base | three separate prints; the centre frame is the colour band all around |
+| Top plate / centre plate in another colour / bottom base | three separate prints: a black deck, a thin translucent halo ring that glows as a line all around, and a seamless tub |
 | 4 keys next to a 76×284 bar display, 8 keys on the right, 1.9" display above a joystick | top layout below, taken 1:1 from the sketch |
 | Hand-wired switches and diodes, no custom PCB, no extra USB socket | plate-mount MX cut-outs, Pico 2's own USB-C used through the wall |
 | 3D printable, easy to assemble, screws (glue optional) | every part prints without supports; 8 identical case screws; nothing needs glue |
-| Joystick **or** rotary knob | two editions of one shared model, each with its own `edition.py`; the rotary edition reuses the frame and spine |
-| LED sticks on the base, either side of the Pico | two 8 × WS2812B sticks on screw posts, LEDs up; the translucent-frame option makes the colour band glow |
+| Joystick **or** rotary knob | two editions of one shared model, each with its own `edition.py`; the rotary edition reuses the halo and spine |
+| LED sticks on the base, either side of the Pico | two 8 × WS2812B sticks on screw posts, LEDs up; they light the translucent halo from inside |
 
 ## Top layout
 
@@ -57,23 +57,44 @@ reads when the pad is turned over. Set `sign_h = 0` in `params.py` to remove it.
 ## The stack
 
 ```
-top plate  5.0 mm, tilted 10 deg   colour A   switches, displays, 8 hanging screw bosses
-frame      9.9 mm (front) - 27.2 mm (back) walls, 3.0 mm thick   colour B, USB-C port
-base       3.0 mm   colour A       Pico cradle, LED-stick posts, joystick posts*, countersinks, feet
-                                   (* joystick edition only)
+deck        5.0 mm, tilted 10 deg   black, glossy face   switches, displays, 8 hanging screw bosses
+halo        2.4 mm ring (normal to the deck), set back 0.5 mm   translucent, lit by the LED sticks
+tub         floor + walls in one piece, 27.7 mm tall   silver / grey, USB-C port,
+            Pico cradle, LED-stick posts, joystick posts*, countersinks, two foot-strip grooves
+foot strips 2 x TPU, 2 mm, in 7.6 x 1 mm grooves under the front and back rows of screws
+                                    (* joystick edition only)
 ```
 
-* The screw bosses belong to the **top plate** and hang straight down (world-vertical)
-  inside the frame's corners and edges. M3 heat-set inserts sit at their lower ends,
-  0.3 mm above the base. Eight **M3×8 countersunk** screws go up through the base.
-  All eight are the same length regardless of the wedge.
-* Because the bosses stop 0.3 mm short of the base, the screws pull the base and the
-  plate together **through the frame** – the frame is the compression member, so the
-  two colour seams close tightly.
-* The frame has vertical saddles that wrap the bosses (locating it in X/Y); the plate
-  has a 1.6 × 2.5 mm lip that drops inside the frame; the base has lip segments. The
-  three parts self-align when stacked. 0.5 mm chamfers at both seams form V-grooves
-  that hide small print differences.
+The files keep their old names: the deck is `top_plate`, the halo is `frame`, the tub
+is `base`, the foot strips are `foot_front` and `foot_back`.
+
+* The **deck** is printed top face down on a smooth (glass or smooth PEI) sheet, so the
+  show face comes out glossy, like black glass, and the screens' black borders disappear
+  into it. Its top edge has a 0.8 mm 45° "diamond-cut" chamfer, the edge under it 0.3 mm.
+* The **tub** is floor and walls in one piece, so the sides have no seam. A 1.5 mm 45°
+  "float" chamfer runs around the bottom (the pad hovers on its own shadow), and the rim
+  has a 0.3 mm chamfer.
+* The **halo** is a thin ring between tub and deck. Its outer face is set 0.5 mm back from
+  the deck and tub faces, so it reads as a shadow line; in translucent or frosted PETG the
+  LED sticks light it from inside and it glows as a thin line in the layer colour.
+* The screw bosses belong to the **deck** and hang straight down (world-vertical)
+  inside the tub's corners and edges. M3 heat-set inserts sit at their lower ends,
+  0.3 mm above the floor. Eight **M3×8 countersunk** screws go up through the floor.
+  All eight are the same length regardless of the wedge. Their heads sit at the floor of
+  the two foot-strip grooves, 1 mm up, so each screw engages its insert by 5.7 mm and the
+  tip stops 0.5 mm short of the end of the insert hole.
+* Because the bosses stop 0.3 mm short of the floor, the screws pull the deck down onto
+  the halo and the halo onto the tub's rim: the halo is the compression member, so both
+  seams close tightly.
+* The halo and the tub walls both have saddles (vertical grooves) that wrap the deck's
+  bosses, so the bosses locate both in X/Y. The deck also has a 1.6 × 2.5 mm locating lip
+  that drops inside the halo and reaches just through it (0.1 mm into the tub); it stays
+  that short because a deeper lip would reach where the PCB version's switch boards end.
+  The three parts self-align when stacked. The seams are deck/halo and halo/tub; the set-back
+  halo hides small print differences in its shadow.
+* Two **TPU foot strips** (2 mm thick) press into the 7.6 mm wide, 1 mm deep grooves
+  along the front and back rows of screws and stand 1 mm proud. They are the feet and
+  hide all eight screw heads; pull a strip out to reach the screws.
 
 ## How each component is held
 
@@ -112,7 +133,7 @@ The encoder is **panel-mounted** like a potentiometer: its M7 bushing goes up th
 below, a 12.5 mm square pocket takes the encoder body, so the module cannot turn when
 the knob is turned hard. It hangs from the plate on its own. The base has no posts in
 this edition, and the solder joints clear the base by 6.5 mm. The case height and the
-frame are unchanged, so both editions share the frame and the spine.
+halo are unchanged, so both editions share the halo and the spine.
 
 The printed **knob** (Ø48 × 18.7, 58 flutes, indicator dimple) is a press fit on the
 6 mm D-shaft. In side section it is a low arch: 7 mm skirt legs, a Ø14 tongue that
@@ -131,18 +152,19 @@ Two 53 × 10 mm sticks of eight WS2812B LEDs lie on the base floor, one each sid
 Pico, running front to back as in the sketch. Each stick sits on **two Ø5 posts** at its
 own mounting holes and is held by **2 × M2×5**. The posts hold the PCB 3 mm above the
 floor, which leaves room for the solder joints and wires on the back of the stick's end
-pads. The LEDs face up into the case: in a translucent frame the whole middle stripe
-lights up in the layer colour, and in the joystick edition light also comes out around
-the stick. The sticks stay 1.5 mm or more from everything else (bosses, switch wiring,
+pads. The LEDs face up into the case and light the translucent halo from inside, so it
+glows as a thin line in the layer colour; in the joystick edition light also comes out
+around the stick. The sticks stay 1.5 mm or more from everything else (bosses, switch wiring,
 the joystick header), and are checked like every other component. Electrically they are
 chained on one GPIO; see [wiring.md](wiring.md#rgb-led-sticks-both-editions).
 
 ### Pico 2 USB-C clone
 The clone has **no mounting holes at the USB end**. It sits on two Ø4.2 standoffs at
 the debug-end holes (**M2×5** self-tapping), a centre rail and a forward stop. The USB
-end is held by the port itself: the back wall is thinned to 1.2 mm around the
+end is held by the port itself: the tub's back wall is thinned to 1.2 mm around the
 receptacle with a 9.34 × 3.66 mm opening (0.2 mm clearance), and the receptacle face
-ends flush with that thin wall. A 14 × 8.5 mm recess outside takes the plug overmold,
+ends flush with that thin wall. A 14 × 8.5 mm pill-shaped recess (fully round ends)
+outside takes the plug overmold,
 so any USB-C cable seats fully. Plugging pushes against the standoffs and the stop;
 unplugging pulls against the wall.
 
@@ -152,7 +174,7 @@ The front height (18 mm) is set by the joystick: steel frame 1.5 mm below the pl
 12.2 mm mechanism, 1.6 mm PCB and 1.5 mm of solder joints must fit above the base at
 the lowest (front) edge of the tilted module. With 10° tilt the back is 35.3 mm. The
 rotary edition keeps the same heights (the encoder would fit a lower case) so that the
-frame is shared; the knob top is 44.8 mm above the desk. Change
+halo is shared; the knob top is 41.8 mm above the desk. Change
 `tilt_deg` / `front_h` in `common/cad/macropad_cad/params.py`; the fit checks will tell
 you if something no longer fits (8° gives ~18.3 → 32 mm).
 
@@ -160,7 +182,7 @@ you if something no longer fits (8° gives ~18.3 → 32 mm).
 
 Every build runs:
 
-* **Interference pairs** with manifold3d: **192** for the joystick edition, **215** for the
+* **Interference pairs** with manifold3d: **241** for the joystick edition, **266** for the
   rotary edition, **0 clashes**. Each printed part is tested against each component
   keep-out (component + solder joints + hand-wiring room), against the joystick knob's
   full sweep (all directions to 25°, plus 1.5 mm press travel) or the spinning knob's
@@ -170,12 +192,13 @@ Every build runs:
   (0.72 mm); encoder joints above the base (6.5 mm), knob above the plate (1.0 mm, 0.5
   while pressed), D-flat engagement (9.5 mm); LED joints above the base (1.5 mm), LED
   sticks to their nearest neighbour (1.5 mm); front switch wiring above the base
-  (6.5 mm), frame wall behind a boss (1.95 mm), insert engagement (4.7 mm). The numbers
+  (6.5 mm), tub wall behind a boss (1.95 mm), halo wall behind a boss (1.45 mm), insert
+  engagement (5.7 mm), screw tip short of the insert hole's end (0.5 mm). The numbers
   are saved to `<edition>/cad/exports/checks.json` on every build.
 * **Printability report** in print orientation: flags any down-facing surface steeper than
   50° and lists bridges. Current result: only small bridges (the logo, the USB
-  openings ≤ 8 mm, the Ø10.5 feet recesses, the engraved ring's 0.8 mm groove) and a
-  1 mm edge chamfer at 50°.
+  opening, the engraved ring's 0.8 mm groove, and the ceilings of the two foot-strip
+  grooves, 7.6 mm span). The 45° chamfers stay inside the limit.
 
 ## Dimensions that came from photos (measure these)
 

@@ -354,7 +354,7 @@ def build() -> int:
                 ["Stage", "Time"],
                 [
                     ["Fit coupons, then the case", "Coupons about 1 hour. Knob about 30 minutes. The case is the long print: use the slicer's own estimate."],
-                    ["Plate, inserts, switches, screens", "About 1 hour"],
+                    ["Deck, inserts, switches, screens", "About 1 hour"],
                     ["Matrix: 12 diodes, 4 rows, 3 columns", "2 to 3 hours the first time"],
                     ["Screens, centre control, LED sticks", "About 2 hours"],
                     ["Pico, then the short check", "1 to 2 hours"],
@@ -364,7 +364,7 @@ def build() -> int:
                 [62 * mm, content_w - 62 * mm],
             ),
             Spacer(1, 3 * mm),
-            P("Steps are numbered. Skip a step that names the other edition. The frame and the bar-display spine are the same parts in both editions."),
+            P("Steps are numbered. Skip a step that names the other edition. The case is three printed parts: the black deck on top (file top_plate), the thin translucent halo ring (file frame) and the one-piece tub (file base), plus two TPU foot strips underneath. The halo, the foot strips and the bar-display spine are the same parts in both editions."),
         ]
 
         flow += chapter(
@@ -372,8 +372,8 @@ def build() -> int:
             "Any printer with a 180 × 180 mm bed or larger can print this. A Bambu Lab A1 Mini is the small end of that range. A bigger printer is fine. Do not scale the parts.",
         )
         flow += [
-            P("The largest part is the top plate, 159 × 100 mm and 31 mm tall. On a 180 mm plate that leaves about 10 mm spare on either side of the long edge. The tallest feature is well under a 180 mm height."),
-            P("Use a 0.4 mm nozzle, which is what an A1 Mini ships with. PLA or PETG both work. PETG is a little tougher on the screw threads and the switch clips. PLA gives crisper edges. Print the frame in translucent or transparent PETG if you want the light band. A white PLA frame lets some light through. An opaque frame still works. You see the LEDs mostly through the gap around the centre control."),
+            P("The largest part is the deck, top_plate, 159 × 100 mm and 31 mm tall. On a 180 mm plate that leaves about 10 mm spare on either side of the long edge. The tallest feature is well under a 180 mm height."),
+            P("Use a 0.4 mm nozzle, which is what an A1 Mini ships with. PLA or PETG both work. PETG is a little tougher on the screw threads and the switch clips. PLA gives crisper edges. Print the halo in translucent or frosted white PETG: the LED sticks light it from inside and it glows as a thin line in the layer colour. The two foot strips are TPU 95A."),
             callout(
                 "note", "Bambu Studio, or any other slicer",
                 "Choose the A1 Mini, or your larger printer, before you slice. Drag the 3MF onto the plate. The file is already oriented. Do not turn it over, and do not lay it on a different face. Supports off. Brim off, unless a corner lifts off the bed. Start from a 0.20 mm layer profile. Use 0.12 mm or 0.16 mm only for the knob.",
@@ -381,11 +381,11 @@ def build() -> int:
             Spacer(1, 2 * mm),
             callout(
                 "warn", "Leave the first layer alone",
-                "The switch holes and the signature under the base are on the first layer. A squished first layer closes them up. These parts already have a 0.5 mm chamfer on the bottom edge. If the slicer also shrinks the first layer to fight elephant's foot, set that compensation to 0. In Bambu Studio the setting is called elephant-foot compensation.",
+                "The switch holes and the signature under the tub are on the first layer. A squished first layer closes them up. The deck and the tub already have a chamfer on the bed edge, 0.8 mm and 1.5 mm. If the slicer also shrinks the first layer to fight elephant's foot, set that compensation to 0. In Bambu Studio the setting is called elephant-foot compensation.",
             ),
             h2("Where the files are"),
             P("Joystick edition: <font face=\"DejaVu\">joystick/cad/exports/3mf/</font>. Rotary edition: <font face=\"DejaVu\">rotary/cad/exports/3mf/</font>. The same files are in the 3MF zip on the downloads page. STL is there too, if your slicer will not open 3MF. Fit coupons are in <font face=\"DejaVu\">fit-tests/</font> inside that folder."),
-            P("Print one edition. The top plate and the base are different. The rotary edition adds the knob. <font face=\"DejaVu\">ballast</font> is in both, and each one matches that edition's centre module."),
+            P("Print one edition. The deck and the tub are different. The rotary edition adds the knob. <font face=\"DejaVu\">ballast</font> is in both, and each one matches that edition's centre module."),
         ]
 
         flow += chapter(
@@ -406,11 +406,11 @@ def build() -> int:
                     ["1", "1N4001 diode", "Any 1N400x. This feeds 5 V to the LEDs only."],
                     ["1", "330 Ω resistor", "In the LED data wire."],
                     ["8", "M3 heat-set inserts", "5.7 × 4.6 mm. Ruthex RX-M3x5.7 or a CNC Kitchen standard M3."],
-                    ["8", "M3 × 8 countersunk", "ISO 10642 / DIN 7991. All eight case screws are this size."],
+                    ["8", "M3 × 8 countersunk", "ISO 10642 / DIN 7991. All eight case screws are this size. They go in from below."],
                     ["4", "M2 × 4 pan head, self-tapping", "1.9 inch screen."],
                     ["2", "M2 × 8 pan head, self-tapping", "Bar screen and the printed spine."],
                     ["6", "M2 × 5 pan head, self-tapping", "Pico (2) and LED sticks (4)."],
-                    ["4", "Rubber feet", "About Ø10 × 3 mm. 3M Bumpon or similar."],
+                    ["2", "Printed foot strips", "TPU 95A, foot_front and foot_back. They are the feet and hide the screws. Nothing to buy."],
                     ["2.5 m", "26–28 AWG silicone wire", "Five or six colours. 30 AWG wire-wrap also works. It breaks more easily."],
                 ],
                 [16 * mm, 52 * mm, content_w - 68 * mm],
@@ -420,7 +420,7 @@ def build() -> int:
             grid(
                 ["Qty", "Part", "Notes"],
                 [["1", "KY-023 thumb joystick", "Also sold as HW-504."],
-                 ["4", "M3 × 6 pan head, self-tapping", "The stick stands on four posts in the base."]],
+                 ["4", "M3 × 6 pan head, self-tapping", "The stick stands on four posts in the tub."]],
                 [16 * mm, 58 * mm, content_w - 74 * mm],
             ),
             h2("Rotary edition, extra"),
@@ -441,7 +441,7 @@ def build() -> int:
             keep=170 * mm,
         )
         flow += figure(IMG / "joystick" / "exploded.png",
-                       "Joystick edition, top to bottom: keycaps, switches, top plate, frame, base. The rotary stack is the same shape, with a knob instead of the stick.")
+                       "Joystick edition, top to bottom: keycaps, switches, deck, halo, tub, foot strips. The rotary stack is the same shape, with a knob instead of the stick.")
         flow += [
             steps(
                 "Print the fit coupons",
@@ -468,14 +468,15 @@ def build() -> int:
             ),
             steps(
                 "Print the case",
-                "One plate per part. Colour A for the top plate and the base. Colour B, translucent if you can, for the frame and the rotary knob. Drop the file on the bed as exported.",
+                "One plate per part. Black for the deck, on a smooth glass or smooth PEI sheet. Translucent or frosted white PETG for the halo. Silver or grey for the tub and the rotary knob. TPU 95A for the two foot strips. Drop the file on the bed as exported.",
             ),
             grid(
                 ["Part", "Bed", "Height", "Face on the bed", "Settings"],
                 [
-                    ["top_plate", "159 × 100", "31 mm", "Top face down", "0.2 mm, 4 walls, 20% gyroid, 5 top and bottom layers"],
-                    ["frame", "159 × 98", "27 mm", "Flat bottom down", "0.2 mm, 3 walls, 15% infill"],
-                    ["base", "159 × 98", "10 mm", "Flat bottom down", "0.2 mm, 3 walls, 20% infill"],
+                    ["top_plate (deck)", "159 × 100", "31 mm", "Top face down, smooth sheet", "0.2 mm, 4 walls, 20% gyroid, 5 top and bottom layers"],
+                    ["frame (halo)", "158 × 99", "2.4 mm", "Lying flat, as exported", "0.2 mm, 100% infill"],
+                    ["base (tub)", "159 × 98", "27.7 mm", "Floor down", "0.2 mm, 3 walls, 20% infill"],
+                    ["foot_front, foot_back", "154 × 7.5", "2 mm", "As exported", "TPU 95A, 0.2 mm, 100% infill"],
                     ["bar_spine", "72 × 25", "6 mm", "Flat side down", "0.2 mm, 100% infill"],
                     ["ballast", "149 × 88", "19 mm", "Flat bottom down, trenches up", "0.2 mm, 100% infill"],
                     ["knob (rotary)", "Ø48", "18.7 mm", "Top face down", "0.12–0.16 mm, 4 walls, 30% infill, no brim"],
@@ -483,29 +484,29 @@ def build() -> int:
                 [28 * mm, 24 * mm, 16 * mm, 42 * mm, content_w - 110 * mm],
             ),
             Spacer(1, 2 * mm),
-            P("Approximate filament, not a promise: top plate 60 g, frame 30 g, base 50 g, knob 24 g, ballast 100 g (joystick) or 107 g (rotary). The ballast number is the solid mass, so print it at 100% infill."),
-            P("Top plate: printing the top face down gives a flat, bed-textured surface. A textured PEI sheet, the usual A1 Mini plate, gives a matte top. A smooth sheet gives gloss. The 1.5 mm switch skin and the 2 mm screen skin are the first layers, so the 14.0 mm holes depend on that layer. The screw bosses stand up to 26 mm. Print them at a normal speed with the part fan on."),
-            P("Frame: the USB-C opening has two short bridges, 8 mm or shorter. Default bridge settings are enough. For a more even glow, print the frame at 100% infill, or at 0% infill with 4 walls. 3 walls and 15% is fine."),
-            P("Base: the signature is grooves in the first layer, 1.4 mm wide and 0.4 mm deep. Extra squish closes them. The four LED posts and the Pico standoffs are small. Slow the outer walls a little if they come out stringy."),
+            P("Approximate filament, not a promise: deck 60 g, halo 4 g, tub 70 g, foot strips 3 g each, knob 24 g, ballast 100 g (joystick) or 107 g (rotary). The ballast number is the solid mass, so print it at 100% infill."),
+            P("Deck: the top face prints down, so the bed makes the show face. On a smooth glass or smooth PEI sheet it comes out glossy, like black glass, and the screens' black borders disappear into it. The textured PEI sheet, the usual A1 Mini plate, gives a matte top instead. The 0.8 mm diamond-cut chamfer on the top edge is a 45° overhang and needs no support. The 1.5 mm switch skin and the 2 mm screen skin are the first layers, so the 14.0 mm holes depend on that layer. The screw bosses stand up to 26 mm. Print them at a normal speed with the part fan on."),
+            P("Halo: print it lying flat, as exported, at 100% infill for an even glow. It is only 2.4 mm tall. Keep the first layer clean: any blob shows when it glows."),
+            P("Tub: floor down, no supports. The two foot-strip grooves under the floor have 7.6 mm bridged ceilings, and the USB-C port is in the back wall. Default bridge settings are enough. The signature is grooves in the first layer, 1.4 mm wide and 0.4 mm deep. Extra squish closes them. The four LED posts and the Pico standoffs are small. Slow the outer walls a little if they come out stringy."),
             P("Ballast: the sloped top prints without supports. On the joystick edition the slicer shows two bodies. Print both. The small strip sits between the left LED stick and the Pico."),
             P("Knob, rotary only: the flutes run straight up the sides when the top face is down, and the indicator dimple stays crisp. The bore is a press fit on the 6 mm D-shaft and ends at the shaft tip, so the knob stops 0.7 mm above the plate. Shaft lengths vary. 15, 20 and 25 mm KY-040 boards exist. Measure from the top of the encoder body to the shaft tip before you rely on the knob."),
         ]
         flow += figure(
             IMG / "joystick" / "base_underside.png",
-            "The signature is on the first layer of the base. Print that layer at a normal height.",
+            "The signature is on the first layer of the tub. Print that layer at a normal height.",
             max_height=78 * mm,
         )
 
         flow += chapter(
             "plate", "Build the top plate",
-            "Heat-set inserts, then the switches and both screens. The joystick itself waits until the base. The encoder goes into the plate now.",
+            "Heat-set inserts, then the switches and both screens. The joystick itself waits until the tub. The encoder goes into the deck now.",
         )
         flow += [
             steps(
-                "Inserts and feet",
-                "Clean stringing out of the switch holes and the screen windows. Lay the top plate face down. The eight bosses are the insert holes: Ø4.0 mm, 6.2 mm deep, with a lead-in chamfer. The bosses lean 10° on the bench, because they are vertical in the finished case. Tilt the iron to follow the boss, not the table.",
+                "Inserts and foot strips",
+                "Clean stringing out of the switch holes and the screen windows. Lay the deck face down. The eight bosses are the insert holes: Ø4.0 mm, 6.2 mm deep, with a lead-in chamfer. The bosses lean 10° on the bench, because they are vertical in the finished case. Tilt the iron to follow the boss, not the table.",
                 "A heat-set tip is best. A clean conical tip works. About 200 °C for PLA and about 220 °C for PETG is a starting point. Stop if the plastic smokes. Press each insert flush with the end of the boss and let it cool before you touch it. Eight inserts, M3 × 5.7 × 4.6 mm.",
-                "Stick the four rubber feet into the recesses under the base.",
+                "Press the two TPU foot strips into the grooves under the tub to check that they hold, then take them out again. They go in last, over the screw heads.",
             ),
             callout("note", "Rotary only, try the knob now",
                     "Press the knob onto the encoder shaft before the encoder is in the plate. It should need a firm push and it should not wobble. Too tight or too loose is a reprint of the knob only, about 30 minutes, after you change Knob.bore_clear in rotary/cad/edition.py. The default is 0.10 mm. 0.05 is tighter. 0.20 is looser. Then run make cad-rotary. Skip this if you are printing the shipped knob and the fit is firm."),
@@ -525,7 +526,7 @@ def build() -> int:
         flow += [
             steps(
                 "Mount the encoder",
-                "Rotary edition only. Joystick edition: do nothing here. The stick is screwed to the base later.",
+                "Rotary edition only. Joystick edition: do nothing here. The stick is screwed to the tub later.",
                 "Take the nut and washer off the KY-040. Push the bushing up through the round hole from below. Point the header left, toward the single key column. The square body drops into the square pocket, which stops it turning. From the top, fit the washer and the nut. The nut clamps a 2 mm section of the plate. Tighten it gently. Leave the knob off until the case is closed.",
             ),
             callout("test", "Check",
@@ -728,14 +729,13 @@ def build() -> int:
             "Unplug the USB cable first. The wires stay attached. You are only putting the boards into the shell.",
             keep=140 * mm,
         )
-        flow += figure(IMG / "joystick" / "base_leds.png", "Base, from above. Pico in the middle, one LED stick on each side, LEDs facing up.", max_height=88 * mm)
+        flow += figure(IMG / "joystick" / "base_leds.png", "Tub, from above. Pico in the middle, one LED stick on each side, LEDs facing up.", max_height=88 * mm)
         flow += [
             steps(
-                "Mount the base",
+                "Fill the tub",
                 "LED sticks, LEDs up, one each side of the Pico cradle. The mounting holes are on the outer side of each stick. The right stick has DIN at the back. The left stick has DIN at the front. 2 × M2×5 on each stick.",
-                "Set the frame on the base. The lip segments locate it.",
                 "Joystick edition: set the stick on its four posts, header to the left, click-switch toward the front. 4 × M3×6 from above.",
-                "Tilt the Pico, push the USB-C receptacle into the opening in the back wall, and lower the far end onto the two standoffs. 2 × M2×5. A cable must now plug in fully from outside the case.",
+                "Tilt the Pico, push the USB-C receptacle into the opening in the tub's back wall, and lower the far end onto the two standoffs. 2 × M2×5. A cable must now plug in fully from outside the case.",
             ),
         ]
         flow += [
@@ -748,20 +748,22 @@ def build() -> int:
         ]
         flow += [
             steps(
-                "Ballast, plate, screws, caps",
+                "Ballast, halo, deck, screws, feet, caps",
                 "Drop the ballast in. It lowers over the Pico, the LED sticks, and, on the joystick edition, the stick. That edition also has a smaller strip, which sits between the left LED stick and the Pico. Leave the LEDs uncovered. The boss holes stay open.",
                 "Press the wires into the trenches. Bar-screen leads in the left lane. The LED jumper in the cross lane between the sticks. Matrix slack in the centre lane. The 1.9 inch wires in the lane on the Pico's right. Keep everything else out of the joystick opening and off the stick's mechanism. Off the encoder too.",
-                "Lower the top plate onto the frame. The stick passes through its opening, or the encoder hangs in the space in front of the Pico. The lip drops inside the frame. The bosses pass through the ballast into their saddles.",
-                "Turn the pad over. Drive the 8 × M3×8 countersunk screws in a cross pattern until the seams close. Do not overtighten.",
-                "Fit the keycaps. Rotary edition: turn the shaft so the flat points where you want the indicator to start. Line the flat up with the bore and press the knob on until it stops. It sits 0.7 mm above the plate. A press on the knob presses the encoder switch.",
+                "Set the halo on the tub's rim.",
+                "Lower the deck onto the halo. The stick passes through its opening, or the encoder hangs in the space in front of the Pico. The deck's lip drops inside the halo. The bosses pass through the ballast into the saddles in the halo and the tub walls. The three parts align themselves.",
+                "Turn the pad over. Drive the 8 × M3×8 countersunk screws up through the grooves into the inserts, in a cross pattern, until the seams close. Do not overtighten. The halo takes the pressure.",
+                "Press the two foot strips into their grooves along the front and back rows of screws, over the screw heads. They stand 1 mm proud.",
+                "Fit the keycaps. Rotary edition: turn the shaft so the flat points where you want the indicator to start. Line the flat up with the bore and press the knob on until it stops. It sits 0.7 mm above the deck. A press on the knob presses the encoder switch.",
             ),
             callout("test", "Check",
-                    "A USB-C cable plugs in fully from outside. Every key still works. The stick moves freely and does not scrape, or the knob turns, clicks at each detent, and the press clicks. The frame glows in the layer colour if you printed it translucent."),
+                    "A USB-C cable plugs in fully from outside. Every key still works. The stick moves freely and does not scrape, or the knob turns, clicks at each detent, and the press clicks. The halo glows as a thin line in the layer colour."),
         ]
         flow += figure(IMG / "joystick" / "inside.png", "What the closed pad is hiding. Wires stay in the trenches, off the LEDs and off the centre control.", max_height=90 * mm)
         flow += [
             h2("Opening it later"),
-            P("Pull the knob off, rotary edition. Remove the eight bottom screws and lift the top plate. It stays connected by the wires. The ballast stays in the base. The Pico comes out with its two screws. Tilt it out of the port. The LED sticks and their wiring stay in the base."),
+            P("Pull the knob off, rotary edition. Pull the two foot strips out of their grooves, remove the eight screws under them and lift the deck. It stays connected by the wires. Lift the halo off the rim. The ballast stays in the tub. The Pico comes out with its two screws. Tilt it out of the port. The LED sticks and their wiring stay in the tub."),
         ]
         flow += [
             pair(
@@ -804,7 +806,7 @@ def build() -> int:
             Spacer(1, 4 * mm),
             callout(
                 "note", "You are done when",
-                "A cable seats fully. All 12 keys highlight on the screen. The LEDs answer each press. The stick or the knob does its job. The eight screws are snug and the seams are closed.",
+                "A cable seats fully. All 12 keys highlight on the screen. The LEDs answer each press. The stick or the knob does its job. The eight screws are snug, the seams are closed and both foot strips are in.",
             ),
         ]
         return flow

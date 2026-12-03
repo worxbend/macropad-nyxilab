@@ -131,13 +131,13 @@ From the [bill of materials](assembly.md#bill-of-materials) of the hand-wired bu
 |---|---|---|
 | Pico 2 (USB-C), 12 MX switches, 12 keycaps | **Pico screws: 2 × M2 × 5 button head, ISO 7380** (3.5 mm head, 1.3 mm hex key). They go through 4.0 mm holes in the hat; a pan head (4.0 mm) does not fit through | 12 × 1N4148 through-hole diodes (on the boards now) |
 | both displays, both LED sticks, the encoder or joystick | **Switches: plate-mount, 3 pins.** The boards have holes for the two pins and the centre post only; clip the two plastic legs of 5-pin switches | 1N4001 and the 330 Ω resistor (on the hat now) |
-| 8 heat-set inserts, 8 × M3 × 8, display screws (4 × M2 × 4, 2 × M2 × 8), 4 × M2 × 5 for the LED sticks, 4 feet | | ~2.5 m of wire, Kapton tape, cable ties |
+| 8 heat-set inserts, 8 × M3 × 8, display screws (4 × M2 × 4, 2 × M2 × 8), 4 × M2 × 5 for the LED sticks, the two printed TPU foot strips | | ~2.5 m of wire, Kapton tape, cable ties |
 | joystick edition: 4 × M3 × 6 for its posts | | |
 
 ## 5. Print
 
-Print the case as in [printing](printing.md): top plate, frame, base, bar spine, and the knob on the
-rotary edition. Two differences:
+Print the case as in [printing](printing.md): deck (`top_plate`), halo (`frame`), tub (`base`), the
+two foot strips, the bar spine, and the knob on the rotary edition. Two differences:
 
 - **Ballast:** print `pcb/<edition>/ballast_pcb.stl`, not the one in the case exports. It is cut
   around the hat, its cables and the LED cable, and still drops in from above (84 g joystick,
@@ -172,7 +172,7 @@ into the bootloader).
 
 ### 6.2 Top plate
 
-1. Press the 8 heat-set inserts into the plate and stick the feet under the base
+1. Press the 8 heat-set inserts into the deck (the top plate)
    ([assembly, step 1](assembly.md#1--prepare-the-printed-parts)).
 2. Clip the 12 switches into the plate. Screw both displays into their pockets; rotary edition: the
    encoder with its washer and M7 nut ([assembly, step 2](assembly.md#2--build-the-top-plate)).
@@ -190,7 +190,7 @@ switch joins its column pin to its row pin while pressed ([pinout](../pcb/pinout
 
 1. Screw the LED sticks onto their posts (4 × M2 × 5). Joystick edition: the joystick onto its
    posts (4 × M3 × 6), its plug on its header.
-2. Lower the Pico with the hat: tilt it, push the USB-C receptacle into the opening in the back
+2. Lower the Pico with the hat: tilt it, push the USB-C receptacle into the opening in the tub's back
    wall, set the far end on the two standoffs, and drive the **2 × M2 × 5 button-head** screws
    through the hat's two holes into the standoffs.
 3. Plug the LED pigtail into J4 on the hat; joystick edition: its pigtail into J3 at the hat's front.
@@ -198,10 +198,12 @@ switch joins its column pin to its row pin while pressed ([pinout](../pcb/pinout
 
 ### 6.4 Close
 
-1. Hold the plate just above the base, open the flip-locks of J1 and J2 on the hat and slide the
+1. Set the halo on the tub's rim.
+2. Hold the plate just above the tub, open the flip-locks of J1 and J2 on the hat and slide the
    flat cables in: the left board's into J1 (the hat's left), the right board's into J2. Close the locks.
-2. Lower the plate onto the frame, folding the cable slack under the boards.
-3. Turn the pad over and drive the 8 × M3 × 8 screws, evenly ([assembly, step 6](assembly.md#6--close-the-case)).
+3. Lower the plate onto the halo, folding the cable slack under the boards.
+4. Turn the pad over and drive the 8 × M3 × 8 screws, evenly, then press the two foot strips into
+   their grooves over the screw heads ([assembly, step 6](assembly.md#6--close-the-case)).
 
 **Test:** the green boot sequence runs on the LEDs; both screens show the MEDIA layer; every key
 and the knob or stick work ([firmware](../common/firmware/README.md)).

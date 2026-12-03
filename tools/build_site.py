@@ -248,7 +248,7 @@ def downloads_page() -> str:
     trs = "".join(f"<tr><td>{html.escape(w)}</td><td><a href=\"downloads/{n}\">{n}</a></td><td>{s / 1e6:.1f} MB</td></tr>"
                   for w, n, s in rows)
     body = ("<h1>Downloads</h1><p>Everything you need to build one, straight from the repository's latest build. "
-            "The joystick and the rotary edition share the frame and the bar-display spine; pick the files of the "
+            "The joystick and the rotary edition share the halo, the foot strips and the bar-display spine; pick the files of the "
             "edition you are building.</p>"
             f'<table class="downloads"><thead><tr><th>What</th><th>File</th><th>Size</th></tr></thead><tbody>{trs}</tbody></table>'
             f'<p>Editable CAD (STEP, FreeCAD) and the sources are in the <a href="{GITHUB}">repository</a>.</p>')

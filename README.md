@@ -39,8 +39,8 @@ and each edition is its own pair of projects.
 | `nyxilab-macropad-joystick-pico2.uf2` | `nyxilab-macropad-rotary-pico2.uf2` |
 | [read more →](joystick/README.md) | [read more →](rotary/README.md) |
 
-the frame and the bar-display spine are literally the same parts in both, so switching
-teams later means reprinting the top plate and the base. that's it.
+the halo, the foot strips and the bar-display spine are literally the same parts in both, so
+switching teams later means reprinting the deck and the tub. that's it.
 
 ## the specs (no cap) 📋
 
@@ -50,8 +50,8 @@ teams later means reprinting the top plate and the base. that's it.
 | 📺 **screens** | 1.9" 170×320 ST7789 IPS (main character) + 2.25" 76×284 ST7789P3 bar (the sidekick) |
 | 💡 **lights** | 2 × 8 WS2812B LED sticks on the base, either side of the Pico: layer color, breathing or rainbow |
 | 🧠 **brain** | Pico 2 (RP2350) USB-C clone, or the OG Pico (RP2040) if that's what you've got |
-| 📐 **case** | 3-layer wedge: top plate, contrasting centre frame, base · 10° tilt · 159 × 98 mm · 18 → 35 mm tall |
-| 🔩 **held together by** | 8 × M3×8 countersunk screws into heat-set inserts. zero glue, fully serviceable |
+| 📐 **case** | wedge stack: glossy black deck, glowing halo ring, seamless silver tub, TPU foot strips · 10° tilt · 159 × 98 mm · 18 → 35 mm tall |
+| 🔩 **held together by** | 8 × M3×8 countersunk screws into heat-set inserts, hidden under the foot strips. zero glue, fully serviceable |
 | ⚡ **firmware** | USB keyboard + media + mouse, layers, tap-hold, macros, joystick modes or per-layer knob bindings, LED effects |
 | 🖥️ **host bridge** | optional: a tiny Linux daemon puts your PC's CPU, RAM, temps, network + your own text on a HOST layer, and its keys run commands |
 
@@ -59,18 +59,23 @@ teams later means reprinting the top plate and the base. that's it.
 
 every design decision had a reason, bestie. here's the tea:
 
-- **three layers, two colors.** top plate + base in color A, the frame in color B, so you get
-  that stripe all the way around. the screws pull the base and plate together *through* the frame,
-  so the color seams close tight. no gaps, no drama.
-- **print the frame translucent and the stripe glows.** the LED sticks sit on the base
-  pointing up, so a clear or frosted PETG frame turns into a light band in your layer color.
-  opaque frame? still works, just more subtle (the glow leaks around the stick).
+- **black glass on top, silver underneath.** the deck prints top face down on a smooth sheet,
+  so it comes out glossy black and the screens' borders just disappear into it. the tub is floor
+  and walls in one piece, so the sides have zero seams, and a 1.5 mm chamfer around the bottom
+  makes it hover on its own shadow. main character energy.
+- **the halo glows.** a thin 2.4 mm ring of frosted/translucent PETG sits between tub and deck,
+  set back 0.5 mm so it reads as a shadow line. the LED sticks light it from inside, so it turns
+  into a thin line of your layer color all the way around. the screws pull the deck down onto the
+  halo and the halo onto the tub, so both seams close tight. no gaps, no drama.
+- **the feet hide the screws.** two TPU strips press into grooves along the front and back rows of
+  screws and cover all eight heads. nothing to buy for feet, and pulling a strip out gets you to
+  the screws. sneaky.
 - **all 8 screws are the same length.** the screw posts hang off the top plate, so the wedge
   doesn't make you buy three screw sizes. we love a consistent queen.
 - **the Pico clone has no holes at the USB end** (rude). so the back wall thins down to 1.2 mm
   around the USB-C socket and holds it in place. any cable plugs in all the way. understood the assignment.
 - **the joystick dome swings wider than you'd think** when you tilt it. posts hanging from the top
-  plate would've been in the way, so the stick stands on tilted posts that grow out of the base.
+  plate would've been in the way, so the stick stands on tilted posts that grow out of the tub floor.
 - **the knob is panel-mounted like a real audio knob.** the encoder's M7 nut clamps the plate,
   a square pocket underneath stops it from spinning, and the printed knob's bore ends exactly at
   the shaft tip, so you just press it on until it stops. pressing it clicks the switch, not the knob
@@ -167,9 +172,10 @@ tools/               UI simulator, wiring diagrams + maps, soldering figures, vi
    and the LED-stick posts against *your* parts. rotary gang: print the knob early too.
    something off? measure it, tweak `common/cad/macropad_cad/params.py` (or the edition's
    `edition.py`), run `make cad`. easy.
-3. **print the case**: `top_plate` (color A, top face down), `frame` (color B, translucent if you
-   want the glow), `base` (color A), the tiny `bar_spine`, the `ballast` (flat bottom down,
-   100 % infill), and the `knob` for the rotary edition.
+3. **print the case**: `top_plate` = the deck (black, top face down on a smooth sheet for the
+   gloss), `frame` = the halo (translucent or frosted PETG, lying flat, for the glow), `base` = the
+   tub (silver or grey, floor down), the two TPU foot strips `foot_front` / `foot_back`, the tiny
+   `bar_spine`, the `ballast` (flat bottom down, 100 % infill), and the `knob` for the rotary edition.
    settings in [docs/printing.md](docs/printing.md).
 4. **solder it and put it together**: the [build guide](docs/build-guide.md) is the route, with
    [docs/soldering.md](docs/soldering.md) → [docs/wiring.md](docs/wiring.md) →
@@ -227,11 +233,11 @@ flowchart LR
 
 we don't just vibe, we verify:
 
-- **192 collision checks** (joystick) and **215** (rotary) on every build: each printed part
+- **241 collision checks** (joystick) and **266** (rotary) on every build: each printed part
   against each component (plus room for solder joints and wiring), against the joystick's full
   25° swing or the spinning knob, and every component against every other, LED sticks
   included. **0 clashes.**
-- **printability check** in print orientation: no supports needed, only a few short bridges (the longest is a 10.5 mm foot recess).
+- **printability check** in print orientation: no supports needed, only a few short bridges (the longest is a 7.6 mm foot-strip groove).
 - **37 firmware unit tests** (debounce, layers, tap-hold, macros, knob bindings, LED effects and
   the current limit in the shared core; the stick maths; the knob decoder), all green ✅
 - USB delivery, settings and centre-control regressions for both editions run with

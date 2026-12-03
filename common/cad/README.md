@@ -4,18 +4,19 @@ The parametric case, in [build123d](https://github.com/gumyr/build123d) (OpenCAS
 B-rep), with mesh checks in [manifold3d](https://github.com/elalish/manifold), headless
 renders (moderngl/EGL) and matplotlib blueprints.
 
-This package (`macropad_cad`) is the **shared** model: the tilted top plate with the
-switches and the two displays, the wedge frame with the USB-C port, the base with the
-Pico cradle and the LED-stick posts, the bar-display spine, the fit checks, the
+This package (`macropad_cad`) is the **shared** model: the tilted deck (`top_plate`) with
+the switches and the two displays, the thin halo ring (`frame`), the one-piece tub (`base`)
+with the USB-C port, the Pico cradle and the LED-stick posts, the two TPU foot strips
+(`foot_front`, `foot_back`), the bar-display spine, the fit checks, the
 exporters, the renders and the drawings. It does not know what sits in the middle.
 Each edition adds that in its own project:
 
 | Edition | `edition.py` | Outputs | Images |
 |---|---|---|---|
-| [`joystick/cad`](../../joystick/cad) | KY-023 thumbstick: posts in the base, bevelled opening in the plate, dome sweep | `joystick/cad/exports/` | `docs/images/joystick/` |
-| [`rotary/cad`](../../rotary/cad) | KY-040 encoder: panel mount in the plate, printed knob, knob envelope | `rotary/cad/exports/` | `docs/images/rotary/` |
+| [`joystick/cad`](../../joystick/cad) | KY-023 thumbstick: posts in the tub, bevelled opening in the deck, dome sweep | `joystick/cad/exports/` | `docs/images/joystick/` |
+| [`rotary/cad`](../../rotary/cad) | KY-040 encoder: panel mount in the deck, printed knob, knob envelope | `rotary/cad/exports/` | `docs/images/rotary/` |
 
-Frame and bar spine come out identical in both editions.
+Halo, foot strips and bar spine come out identical in both editions.
 
 ## Setup and commands
 
@@ -51,8 +52,10 @@ modules. Typical edits:
 | modules loose in their pockets | `PrintTol.pocket` |
 | different insert size / self-tapping | `Fasteners.insert_d`, `insert_depth` |
 | no logo, or a bigger one | `Case.logo_h` (0 = none) |
-| no signature under the base, or another size | `Case.sign_h` (0 = none), `Case.sign_y`, `Case.sign_stroke` |
+| no signature under the tub, or another size | `Case.sign_h` (0 = none), `Case.sign_y`, `Case.sign_stroke` |
 | move the centre control / displays | `Case.centre_v`, `Case.bar_v`, `Case.center_half` |
+| halo height or set-back, edge chamfers | `Case.halo_h`, `halo_recess`, `top_chamfer`, `deck_under_chamfer`, `tub_top_chamfer`, `base_chamfer` |
+| foot strips: groove, thickness, fit | `Case.foot_w`, `foot_groove`, `foot_t`, `foot_fit` |
 | move the LED sticks | `Case.led_dx` (from the Pico axis), `Case.led_y` |
 | LED stick with other holes | `LedStick.hole_pitch`, `hole_y`, `hole_d` |
 | joystick opening, posts, relief | `JoystickMount` in `joystick/cad/edition.py` |
@@ -70,7 +73,7 @@ params.py      shared dimensions (components, fasteners, tolerances, case)
 edition.py     the Edition interface: the hooks an edition implements (geometry, checks, drawings)
 layout.py      derived positions: key grid, module placements, bosses, heights; Layout(edition)
 components.py  reference models of switches, keycaps, Pico 2, displays, LED sticks (+ keep-outs)
-parts.py       top_plate, frame, base, bar_spine, ballast; print orientation (the edition adds its parts)
+parts.py       top_plate (deck), frame (halo), base (tub), foot strips, bar_spine, ballast; print orientation (the edition adds its parts)
 ballast.py     drop-in weight and the cable lanes
 fit_tests.py   quick coupons for the critical fits (+ helpers for the editions' coupons)
 checks.py      interference, clearance and printability checks (manifold3d, trimesh)
