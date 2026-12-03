@@ -80,7 +80,8 @@ translucent, set 0.5 mm back as a shadow line) and the deck (`top_plate`, printe
 TPU foot strips (`foot_front`/`foot_back`) sit in grooves over the screw heads. Every visible edge is a 45 degree
 chamfer (round-overs do not print on the bed side). Screw bosses belong to the deck and are world-vertical (all 8
 case screws M3x8, heads at the groove floor); the halo is the compression member between deck and tub rim; the
-deck's lip reaches through the halo into the tub. The interior envelope (wall line, bosses, floor, plate underside)
+boss saddles in the halo and the tub walls locate both, the deck's 2.5 mm lip locates the halo (deeper, it would
+reach where the PCB version's switch boards end). The interior envelope (wall line, bosses, floor, plate underside)
 is what the components and the PCB version fit into: change the exterior freely, the interior only with
 `make cad-check` and `make pcb`. The joystick stands on posts from the base (plate bosses would hit the dome sweep);
 the KY-040 is panel-mounted (M7 nut on a 2 mm clamp section, square key pocket from below); the knob's bore ends at

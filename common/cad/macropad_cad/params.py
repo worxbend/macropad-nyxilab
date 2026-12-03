@@ -216,7 +216,8 @@ class Case:
     tub_top_chamfer: float = 0.3  # tub rim under the halo
     base_chamfer: float = 1.5  # float chamfer around the bottom: the tub hovers on its own shadow
     plate_lip_t: float = 1.6
-    plate_lip_h: float = 3.9  # the deck's locating lip reaches through the halo, 1.5 mm into the tub
+    plate_lip_h: float = 2.5  # the deck's locating lip, just through the halo; the tub's boss saddles locate the
+    #                          tub.  Deeper, it would reach where the PCB version's switch boards end.
     base_lip_t: float = 1.6  # sets the ballast's distance from the walls (the tub itself has no lip)
     boss_inset: float = 6.2  # boss centres from the outer faces
     # layout (plate frame)
