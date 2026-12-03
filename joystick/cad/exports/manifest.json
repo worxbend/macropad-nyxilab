@@ -41,32 +41,32 @@
     "top_plate": {
       "bed_footprint_mm": [
         159.0,
-        100.1
+        100.2
       ],
       "height_mm": 31.1,
-      "volume_cm3": 56.6,
+      "volume_cm3": 56.8,
       "solid_mass_g_pla": 70.0,
-      "notes": "Print top face DOWN (as exported). 0.2 mm layers, 4 walls, 20% gyroid. Heat-set 8x M3 inserts into the boss ends."
+      "notes": "The deck. Print top face DOWN (as exported) on a smooth sheet: that face becomes the glossy show face. Black PETG or PLA. 0.2 mm layers, 4 walls, 20% gyroid. Heat-set 8x M3 inserts into the boss ends."
     },
     "frame": {
+      "bed_footprint_mm": [
+        158.0,
+        98.9
+      ],
+      "height_mm": 2.4,
+      "volume_cm3": 2.8,
+      "solid_mass_g_pla": 4.0,
+      "notes": "The halo. Print as exported (lying flat). Translucent or frosted white PETG: the LED sticks light it. 0.2 mm layers, 100% infill (it is only 2.4 mm tall)."
+    },
+    "base": {
       "bed_footprint_mm": [
         159.0,
         98.0
       ],
-      "height_mm": 27.1,
-      "volume_cm3": 25.9,
-      "solid_mass_g_pla": 32.0,
-      "notes": "Print as exported (flat bottom down). 0.2 mm layers, 3 walls, 15% infill. This is the accent colour."
-    },
-    "base": {
-      "bed_footprint_mm": [
-        158.9,
-        98.0
-      ],
-      "height_mm": 9.8,
-      "volume_cm3": 46.8,
-      "solid_mass_g_pla": 58.0,
-      "notes": "Print as exported. 0.2 mm layers, 3 walls, 20% infill."
+      "height_mm": 27.7,
+      "volume_cm3": 66.0,
+      "solid_mass_g_pla": 82.0,
+      "notes": "The tub. Print as exported (floor down). Silver or grey. 0.2 mm layers, 3 walls, 20% infill."
     },
     "bar_spine": {
       "bed_footprint_mm": [
@@ -87,6 +87,26 @@
       "volume_cm3": 80.8,
       "solid_mass_g_pla": 100.0,
       "notes": "Print flat bottom down, 100% infill. Trenches face up; no supports. Drop into the base after the LEDs, centre module and Pico are mounted."
+    },
+    "foot_front": {
+      "bed_footprint_mm": [
+        154.1,
+        7.5
+      ],
+      "height_mm": 2.0,
+      "volume_cm3": 2.2,
+      "solid_mass_g_pla": 3.0,
+      "notes": "TPU 95A, as exported, 100% infill. Press into the front groove over the screw heads."
+    },
+    "foot_back": {
+      "bed_footprint_mm": [
+        154.1,
+        7.5
+      ],
+      "height_mm": 2.0,
+      "volume_cm3": 2.2,
+      "solid_mass_g_pla": 3.0,
+      "notes": "TPU 95A, as exported, 100% infill. Press into the back groove over the screw heads."
     }
   },
   "fit_tests": {

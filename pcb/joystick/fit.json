@@ -1,5 +1,5 @@
 {
- "pairs": 690,
+ "pairs": 730,
  "failing": 0,
  "results": [
   {
@@ -32,6 +32,20 @@
   },
   {
    "a": "board left",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "board left",
+   "b": "case foot_back",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "board left",
    "b": "ko display 1.9",
    "overlap_mm3": 0.0,
    "ok": true,
@@ -207,6 +221,20 @@
   },
   {
    "a": "board right",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "board right",
+   "b": "case foot_back",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "board right",
    "b": "ko display 1.9",
    "overlap_mm3": 0.0,
    "ok": true,
@@ -382,6 +410,20 @@
   },
   {
    "a": "SH8 main display",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "SH8 main display",
+   "b": "case foot_back",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "SH8 main display",
    "b": "ko display 1.9",
    "overlap_mm3": 0.0,
    "ok": true,
@@ -551,6 +593,20 @@
   {
    "a": "pigtail main display",
    "b": "case bar_spine",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "pigtail main display",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "pigtail main display",
+   "b": "case foot_back",
    "overlap_mm3": 0.0,
    "ok": true,
    "by_design": false
@@ -732,6 +788,20 @@
   },
   {
    "a": "SH8 bar display",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "SH8 bar display",
+   "b": "case foot_back",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "SH8 bar display",
    "b": "ko display 1.9",
    "overlap_mm3": 0.0,
    "ok": true,
@@ -901,6 +971,20 @@
   {
    "a": "pigtail bar display",
    "b": "case bar_spine",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "pigtail bar display",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "pigtail bar display",
+   "b": "case foot_back",
    "overlap_mm3": 0.0,
    "ok": true,
    "by_design": false
@@ -1082,6 +1166,20 @@
   },
   {
    "a": "female joystick",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "female joystick",
+   "b": "case foot_back",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "female joystick",
    "b": "ko display 1.9",
    "overlap_mm3": 0.0,
    "ok": true,
@@ -1257,6 +1355,20 @@
   },
   {
    "a": "hat",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "hat",
+   "b": "case foot_back",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "hat",
    "b": "ko display 1.9",
    "overlap_mm3": 0.0,
    "ok": true,
@@ -1426,6 +1538,20 @@
   {
    "a": "hat headers",
    "b": "case bar_spine",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "hat headers",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "hat headers",
+   "b": "case foot_back",
    "overlap_mm3": 0.0,
    "ok": true,
    "by_design": false
@@ -1607,6 +1733,20 @@
   },
   {
    "a": "SH5 joystick",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "SH5 joystick",
+   "b": "case foot_back",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "SH5 joystick",
    "b": "ko display 1.9",
    "overlap_mm3": 0.0,
    "ok": true,
@@ -1776,6 +1916,20 @@
   {
    "a": "wires joystick",
    "b": "case bar_spine",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "wires joystick",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "wires joystick",
+   "b": "case foot_back",
    "overlap_mm3": 0.0,
    "ok": true,
    "by_design": false
@@ -1957,6 +2111,20 @@
   },
   {
    "a": "FPC20 left",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "FPC20 left",
+   "b": "case foot_back",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "FPC20 left",
    "b": "ko display 1.9",
    "overlap_mm3": 0.0,
    "ok": true,
@@ -2132,6 +2300,20 @@
   },
   {
    "a": "FPC20 hat left",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "FPC20 hat left",
+   "b": "case foot_back",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "FPC20 hat left",
    "b": "ko display 1.9",
    "overlap_mm3": 0.0,
    "ok": true,
@@ -2307,6 +2489,20 @@
   },
   {
    "a": "FFC left",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "FFC left",
+   "b": "case foot_back",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "FFC left",
    "b": "ko display 1.9",
    "overlap_mm3": 0.0,
    "ok": true,
@@ -2482,6 +2678,20 @@
   },
   {
    "a": "FPC20 right",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "FPC20 right",
+   "b": "case foot_back",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "FPC20 right",
    "b": "ko display 1.9",
    "overlap_mm3": 0.0,
    "ok": true,
@@ -2651,6 +2861,20 @@
   {
    "a": "FPC20 hat right",
    "b": "case bar_spine",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "FPC20 hat right",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "FPC20 hat right",
+   "b": "case foot_back",
    "overlap_mm3": 0.0,
    "ok": true,
    "by_design": false
@@ -2826,6 +3050,20 @@
   {
    "a": "FFC right",
    "b": "case bar_spine",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "FFC right",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "FFC right",
+   "b": "case foot_back",
    "overlap_mm3": 0.0,
    "ok": true,
    "by_design": false
@@ -3001,6 +3239,20 @@
   {
    "a": "PH3 LED",
    "b": "case bar_spine",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "PH3 LED",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "PH3 LED",
+   "b": "case foot_back",
    "overlap_mm3": 0.0,
    "ok": true,
    "by_design": false
@@ -3176,6 +3428,20 @@
   {
    "a": "pigtail LED",
    "b": "case bar_spine",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "pigtail LED",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "pigtail LED",
+   "b": "case foot_back",
    "overlap_mm3": 0.0,
    "ok": true,
    "by_design": false
@@ -3351,6 +3617,20 @@
   {
    "a": "chain LED",
    "b": "case bar_spine",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "chain LED",
+   "b": "case foot_front",
+   "overlap_mm3": 0.0,
+   "ok": true,
+   "by_design": false
+  },
+  {
+   "a": "chain LED",
+   "b": "case foot_back",
    "overlap_mm3": 0.0,
    "ok": true,
    "by_design": false

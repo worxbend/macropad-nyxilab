@@ -70,9 +70,12 @@ def build() -> int:
     )
     from reportlab.platypus.tableofcontents import TableOfContents
 
-    pdfmetrics.registerFont(TTFont("DejaVu", "/usr/share/fonts/TTF/DejaVuSans.ttf"))
-    pdfmetrics.registerFont(TTFont("DejaVuBold", "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"))
-    pdfmetrics.registerFont(TTFont("DejaVuOblique", "/usr/share/fonts/TTF/DejaVuSans-Oblique.ttf"))
+    # Arch and Fedora-style font path first, then Debian / Ubuntu's
+    font_dirs = [Path("/usr/share/fonts/TTF"), Path("/usr/share/fonts/truetype/dejavu")]
+    font_dir = next((d for d in font_dirs if (d / "DejaVuSans.ttf").exists()), font_dirs[0])
+    pdfmetrics.registerFont(TTFont("DejaVu", str(font_dir / "DejaVuSans.ttf")))
+    pdfmetrics.registerFont(TTFont("DejaVuBold", str(font_dir / "DejaVuSans-Bold.ttf")))
+    pdfmetrics.registerFont(TTFont("DejaVuOblique", str(font_dir / "DejaVuSans-Oblique.ttf")))
     pdfmetrics.registerFontFamily(
         "DejaVu", normal="DejaVu", bold="DejaVuBold", italic="DejaVuOblique", boldItalic="DejaVuBold"
     )
